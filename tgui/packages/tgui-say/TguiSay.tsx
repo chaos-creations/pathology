@@ -186,13 +186,19 @@ export function TguiSay() {
       newValue = newValue.slice(3);
       iterator.set('Say');
 
-      if (newPrefix === ':b ') {
+      // PATHOLOGY EDIT - Cyrillic radio prefixes: added ':и '
+      if (newPrefix === ':b ' || newPrefix === ':и ') {
         Byond.sendMessage('thinking', { visible: false });
       }
     }
 
     // Handles typing indicators
-    if (channelIterator.current.isVisible() && newPrefix !== ':b ') {
+    // PATHOLOGY EDIT - Cyrillic radio prefixes: added ':и '
+    if (
+      channelIterator.current.isVisible() &&
+      newPrefix !== ':b ' &&
+      newPrefix !== ':и '
+    ) {
       messages.current.typingMsg();
       messages.current.saveText(newValue, iterator.current());
     }

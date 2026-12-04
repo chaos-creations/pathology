@@ -11,3 +11,11 @@ Tiny Unicode created by Jakob Riedle/DuffsDevice. Website indicates free for com
 
 VCR OSD Mono created by Riciery Leal/mrmanet. Website indicates 100% free, author confirms it's free for all to use.
 (https://www.dafont.com/font-comment.php?file=vcr_osd_mono)
+
+PATHOLOGY ADDITION - Cyrillic versions, in modular_pathology/cyrillic_fixes/fonts/:
+Pix Cyrillic (PixCyrillic.ttf) - Cyrillic fork of Pixellari by lotva, original by Zacchary Dempsey-Plante (zedseven).
+Licensed under SIL Open Font License 1.1, see PixCyrillic_OFL.txt next to the font. (https://github.com/lotva/pix-cyrillic)
+
+Grand9K_Pixel_Rus.ttf, SpessFontRus.ttf, TinyUnicodeRus.ttf - Cyrillic glyphs added by AyIong for SS220 BandaStation,
+on top of the original fonts above, under the same terms as the originals.
+(https://github.com/ss220club/BandaStation/pull/776)

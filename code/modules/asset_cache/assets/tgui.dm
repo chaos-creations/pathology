@@ -36,8 +36,8 @@
 
 /datum/asset/simple/namespaced/escape_menu_font
 	assets = list(
-		"Pixellari.ttf" = file("interface/fonts/Pixellari.ttf"),
-		"Grand9K_Pixel.ttf" = file("interface/fonts/Grand9K_Pixel.ttf"),
+		"Pixellari.ttf" = file("modular_pathology/cyrillic_fixes/fonts/PixCyrillic.ttf"), // PATHOLOGY EDIT - Cyrillic font
+		"Grand9K_Pixel.ttf" = file("modular_pathology/cyrillic_fixes/fonts/Grand9K_Pixel_Rus.ttf"), // PATHOLOGY EDIT - Cyrillic font
 	)
 	parents = list(
 		"fonts.css" = file("tgui/packages/tgui-escape-menu/styles/fonts.css"),
@@ -63,8 +63,8 @@
 
 /datum/asset/simple/namespaced/lobby_menu_font
 	assets = list(
-		"Pixellari.ttf" = file("interface/fonts/Pixellari.ttf"),
-		"Grand9K_Pixel.ttf" = file("interface/fonts/Grand9K_Pixel.ttf"),
+		"Pixellari.ttf" = file("modular_pathology/cyrillic_fixes/fonts/PixCyrillic.ttf"), // PATHOLOGY EDIT - Cyrillic font
+		"Grand9K_Pixel.ttf" = file("modular_pathology/cyrillic_fixes/fonts/Grand9K_Pixel_Rus.ttf"), // PATHOLOGY EDIT - Cyrillic font
 	)
 	parents = list(
 		"fonts.css" = file("tgui/packages/tgui-lobby/styles/fonts.css"),

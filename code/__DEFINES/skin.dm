@@ -16,7 +16,7 @@
 #define SKIN_LOBBY_SCREEN "lobby_screen"
 #define SKIN_LOBBY_MENU "[SKIN_LOBBY_SCREEN].lobby_menu"
 
-#define SKIN_INFOWINDOW "info"
+#define SKIN_INFOWINDOW "infowindow" // PATHOLOGY EDIT - UPSTREAM FIX: Toggle Stat Panel, skin.dmf has no "info" window (broken in tg #96071). Original: "info"
 #define SKIN_INFOWINDOW_CHILD "[SKIN_INFOWINDOW].info_child"
 
 #define SKIN_TGUISAY "tgui_say"

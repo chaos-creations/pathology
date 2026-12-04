@@ -44,7 +44,8 @@ document.onreadystatechange = () => {
   };
 
   function toBYONDKey(e: KeyboardEvent): string {
-    const upper = e.key.toUpperCase();
+    // PATHOLOGY EDIT - Cyrillic: letters by physical key, so lobby hotkeys work on a russian layout
+    const upper = e.code?.match(/^Key([A-Z])$/)?.[1] ?? e.key.toUpperCase();
     let text = '';
     if (e.altKey && upper !== 'ALT') text += 'Alt';
     if (e.ctrlKey && upper !== 'CONTROL') text += 'Ctrl';

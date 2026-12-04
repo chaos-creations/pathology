@@ -32,4 +32,20 @@ export const RADIO_PREFIXES = {
   ':u ': 'Supp',
   ':v ': 'Svc',
   ':y ': 'CCom',
+  // PATHOLOGY ADDITION START - Cyrillic radio prefixes (same keys on the russian layout)
+  ':ф ': 'Hive',
+  ':и ': 'io',
+  ':с ': 'Cmd',
+  ':у ': 'Engi',
+  ':п ': 'Cling',
+  ':ь ': 'Med',
+  ':т ': 'Sci',
+  ':щ ': 'AI',
+  ':з ': 'Ent',
+  ':ы ': 'Sec',
+  ':е ': 'Synd',
+  ':г ': 'Supp',
+  ':м ': 'Svc',
+  ':н ': 'CCom',
+  // PATHOLOGY ADDITION END
 } as const;

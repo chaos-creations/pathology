@@ -216,6 +216,7 @@ export const NavmapBakeCompileTarget = new Juke.Target({
     '_maps/map_files/generic/**',
     'maps/**/*.dm',
     'code/**',
+    'modular_pathology/**', // PATHOLOGY ADDITION - rebuild when modpacks change
     'html/**',
     'icons/**',
     'interface/**',
@@ -327,6 +328,7 @@ export const DmTarget = new Juke.Target({
     '_maps/map_files/generic/**',
     'maps/**/*.dm',
     'code/**',
+    'modular_pathology/**', // PATHOLOGY ADDITION - rebuild when modpacks change
     'html/**',
     'icons/**',
     'interface/**',

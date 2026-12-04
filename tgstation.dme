@@ -7244,3 +7244,6 @@
 #include "interface\fonts\tiny_unicode.dm"
 #include "interface\fonts\vcr_osd_mono.dm"
 // END_INCLUDE
+
+// PATHOLOGY ADDITION - modules live in modular_pathology/, see its README
+#include "modular_pathology\modular_pathology.dme"

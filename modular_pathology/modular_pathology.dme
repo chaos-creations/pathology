@@ -1,0 +1,9 @@
+// Pathology modpacks. Included at the end of tgstation.dme, outside the BEGIN_/END_ blocks.
+#include "_modpack.dm"
+#include "_modpacks.dm"
+
+// create_modpack.bat adds new modpacks between these markers, sorted.
+// --- MODULES START --- //
+#include "cyrillic_fixes/_cyrillic_fixes.dme"
+#include "upstream_fixes/_upstream_fixes.dme"
+// --- MODULES END --- //

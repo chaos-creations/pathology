@@ -90,9 +90,9 @@
  * */
 /proc/reject_bad_text(text, max_length = 512, ascii_only = TRUE)
 	if(ascii_only)
-		if(length(text) > max_length)
+		if(length_char(text) > max_length) // PATHOLOGY EDIT - Cyrillic: length -> length_char
 			return null
-		var/static/regex/non_ascii = regex(@"[^\x20-\x7E\t\n]")
+		var/static/regex/non_ascii = regex(@"[^\x20-\x7E\t\n\u0400-\u04FF]") // PATHOLOGY EDIT - Cyrillic: allow \u0400-\u04FF
 		if(non_ascii.Find(text))
 			return null
 	else if(length_char(text) > max_length)
@@ -350,11 +350,11 @@
 
 /// Returns a string with the first word of the string capitalized.
 /proc/capitalize(input)
-	return replacetext(input, regex(@"[^A-z]*?([A-z]*)"), /proc/capitalize_word)
+	return replacetext(input, regex(@"[^A-zА-яЁё]*?([A-zА-яЁё]*)"), /proc/capitalize_word) // PATHOLOGY EDIT - Cyrillic: added А-яЁё
 
 /// Returns a string with the first letter of each word capitialized
 /proc/full_capitalize(input)
-	return replacetext(input, regex(@"[^A-z]*?([A-z]*)", "g"), /proc/capitalize_word)
+	return replacetext(input, regex(@"[^A-zА-яЁё]*?([A-zА-яЁё]*)", "g"), /proc/capitalize_word) // PATHOLOGY EDIT - Cyrillic: added А-яЁё
 
 /// Capitalizes the first symbol in a passed string. Unsafe when used with BYOND string macros, use capitalize() instead!
 /proc/capitalize_word(t)
