@@ -105,7 +105,7 @@ function formatKeyboardEvent(event: KeyboardEvent): string {
     // Seperately pull out digits, otherwise SHIFT+1 turns into '!' and
     // the keybinding is unusable
     const digit = event.code?.match(/^Digit(\d)$/)?.[1];
-    // PATHOLOGY EDIT - Cyrillic: letters by physical key, so a russian layout doesn't save 'Ц' instead of 'W'
+    // PATHOLOGY EDIT - Cyrillic: letters by physical key (event.code)
     const letter = event.code?.match(/^Key([A-Z])$/)?.[1];
     const key = digit ?? letter ?? event.key.toUpperCase();
     text += KEY_CODE_TO_BYOND[key] || key;

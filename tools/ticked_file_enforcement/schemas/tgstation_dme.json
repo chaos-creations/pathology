@@ -13,6 +13,8 @@
 		"tools/SS13SmoothingCutter/*.dm",
 		"tools/ScrollAnimationAssembler/*.dm",
 		"modular_pathology/*.dm",
-		"modular_pathology/**/*.dm"
+		"modular_pathology/**/*.dm",
+		"primary_tumor/*.dm",
+		"primary_tumor/**/*.dm"
 	]
 }

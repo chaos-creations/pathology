@@ -21,6 +21,11 @@ export const TGS_MODE = process.env.CBT_BUILD_MODE === 'TGS';
 
 export const DME_NAME = 'tgstation';
 
+// PATHOLOGY ADDITION START - private submodule: compile it only when it's checked out
+const PRIVATE_DME = 'primary_tumor/primary_tumor.dme';
+const PRIVATE_DEFINES = fs.existsSync(PRIVATE_DME) ? ['PATHOLOGY_PRIVATE'] : [];
+// PATHOLOGY ADDITION END
+
 Juke.chdir('../..', import.meta.url);
 
 const dependencies: Record<string, string> = await Bun.file('dependencies.sh')
@@ -217,6 +222,7 @@ export const NavmapBakeCompileTarget = new Juke.Target({
     'maps/**/*.dm',
     'code/**',
     'modular_pathology/**', // PATHOLOGY ADDITION - rebuild when modpacks change
+    'primary_tumor/**', // PATHOLOGY ADDITION - private submodule
     'html/**',
     'icons/**',
     'interface/**',
@@ -231,7 +237,12 @@ export const NavmapBakeCompileTarget = new Juke.Target({
     fs.copyFileSync(`${DME_NAME}.dme`, navmapDme);
     try {
       await DreamMaker(navmapDme, {
-        defines: ['CBT', 'NAVMAP_BAKE_GENERATION', 'NAVMAP_BAKE_RAW_OUTPUT'],
+        defines: [
+          'CBT',
+          'NAVMAP_BAKE_GENERATION',
+          'NAVMAP_BAKE_RAW_OUTPUT',
+          ...PRIVATE_DEFINES, // PATHOLOGY EDIT - private submodule
+        ],
         warningsAsErrors: get(WarningParameter).includes('error'),
         ignoreWarningCodes: get(NoWarningParameter),
         namedDmVersion: get(DmVersionParameter),
@@ -329,6 +340,7 @@ export const DmTarget = new Juke.Target({
     'maps/**/*.dm',
     'code/**',
     'modular_pathology/**', // PATHOLOGY ADDITION - rebuild when modpacks change
+    'primary_tumor/**', // PATHOLOGY ADDITION - private submodule
     'html/**',
     'icons/**',
     'interface/**',
@@ -349,7 +361,7 @@ export const DmTarget = new Juke.Target({
   },
   executes: async ({ get }) => {
     await DreamMaker(`${DME_NAME}.dme`, {
-      defines: ['CBT', ...get(DefineParameter)],
+      defines: ['CBT', ...PRIVATE_DEFINES, ...get(DefineParameter)], // PATHOLOGY EDIT - private submodule
       warningsAsErrors: get(WarningParameter).includes('error'),
       ignoreWarningCodes: get(NoWarningParameter),
       namedDmVersion: get(DmVersionParameter),
@@ -371,7 +383,13 @@ export const DmTestTarget = new Juke.Target({
   executes: async ({ get }) => {
     fs.copyFileSync(`${DME_NAME}.dme`, `${DME_NAME}.test.dme`);
     await DreamMaker(`${DME_NAME}.test.dme`, {
-      defines: ['CBT', 'CIBUILDING', ...get(DefineParameter)],
+      // PATHOLOGY EDIT - private submodule: added PRIVATE_DEFINES
+      defines: [
+        'CBT',
+        'CIBUILDING',
+        ...PRIVATE_DEFINES,
+        ...get(DefineParameter),
+      ],
       warningsAsErrors: get(WarningParameter).includes('error'),
       ignoreWarningCodes: get(NoWarningParameter),
       namedDmVersion: get(DmVersionParameter),
@@ -585,7 +603,7 @@ export const TgsTarget = new Juke.Target({
   dependsOn: [TguiTarget, TgFontTarget],
   executes: async () => {
     Juke.logger.info('Prepending TGS define');
-    prependDefines('TGS');
+    prependDefines('TGS', ...PRIVATE_DEFINES); // PATHOLOGY EDIT - private submodule
   },
 });
 

@@ -104,7 +104,14 @@
 		else
 			directory = MAP_DIRECTORY_MAPS
 
-		filename = "[directory]/[filename].json"
+		// PATHOLOGY EDIT START - private maps: fall back to primary_tumor/map_jsons when _maps/map_jsons has no such map
+		var/map_name = filename
+		filename = "[directory]/[map_name].json"
+#ifdef PATHOLOGY_PRIVATE
+		if(directory == MAP_DIRECTORY_MAPS && !fexists(filename) && fexists("[PRIVATE_MAP_DIRECTORY]/[map_name].json"))
+			filename = "[PRIVATE_MAP_DIRECTORY]/[map_name].json"
+#endif
+		// PATHOLOGY EDIT END
 	else
 		filename = PATH_TO_NEXT_MAP_JSON
 

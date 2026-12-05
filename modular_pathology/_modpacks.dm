@@ -17,7 +17,6 @@ SUBSYSTEM_DEF(modpacks)
 		loaded_modpacks[package.name] = package
 		all_modpacks += package
 
-	// Two more stages, so a modpack can react to the presence of other modpacks.
 	for(var/datum/modpack/package as anything in all_modpacks)
 		var/fail_msg = package.initialize()
 		if(fail_msg)
@@ -33,19 +32,22 @@ GAME_VERB(/client, modpacks_list, "Modpacks List", "OOC")
 	if(!mob || !SSmodpacks.initialized)
 		return
 
-	if(!length(SSmodpacks.loaded_modpacks))
-		to_chat(src, span_notice("This server has no modpacks."))
-		return
-
-	var/list/content = list("<center><b><font size=3>Modpacks</font></b></center><hr>")
+	var/list/content = list()
 	for(var/modpack_name in SSmodpacks.loaded_modpacks)
 		var/datum/modpack/package = SSmodpacks.loaded_modpacks[modpack_name]
-		content += "<div class='statusDisplay'><center><b>[html_encode(package.name)]</b></center>"
+		if(package.hidden)
+			continue
+		content +="<div class='statusDisplay'><center><b>[html_encode(package.name)]</b></center>"
 		if(package.desc)
 			content += "<br>Description: [html_encode(package.desc)]"
 		if(package.author)
 			content += "<br><i>Author: [html_encode(package.author)]</i>"
 		content += "</div><br>"
+
+	if(!length(content))
+		to_chat(src, span_notice("This server has no modpacks."))
+		return
+	content.Insert(1, "<center><b><font size=3>Modpacks</font></b></center><hr>")
 
 	var/datum/browser/popup = new(mob, "modpacks_list", "Modpacks", 480, 580)
 	popup.set_content(content.Join())

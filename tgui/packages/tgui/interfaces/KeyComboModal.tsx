@@ -62,7 +62,7 @@ function formatKeyboardEvent(
   }
 
   if (isStandardKey(event)) {
-    // PATHOLOGY EDIT - Cyrillic: letters by physical key, so a russian layout doesn't save 'Ц' instead of 'W'
+    // PATHOLOGY EDIT - Cyrillic: letters by physical key (event.code)
     const key =
       event.code?.match(/^Key([A-Z])$/)?.[1] ?? event.key.toUpperCase();
     text += KEY_CODE_TO_BYOND[key] || key;

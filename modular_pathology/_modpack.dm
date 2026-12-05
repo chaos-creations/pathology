@@ -6,6 +6,8 @@
 	var/desc
 	/// Authors of the modpack.
 	var/author
+	/// Excluded from the "Modpacks List" verb.
+	var/hidden = FALSE
 
 /// Returns an error string to abort loading, or null on success.
 /datum/modpack/proc/pre_initialize()

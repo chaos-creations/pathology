@@ -67,6 +67,8 @@ Always compile, always use that verb, and always make sure that it works for wha
 #define MAP_DIRECTORY_MAPS "_maps/map_jsons"
 #define MAP_DIRECTORY_DATA "data"
 #define MAP_DIRECTORY_WHITELIST list(MAP_DIRECTORY_MAPS,MAP_DIRECTORY_DATA)
+/// PATHOLOGY ADDITION - private map jsons, used by load_map_config() when PATHOLOGY_PRIVATE is defined
+#define PRIVATE_MAP_DIRECTORY "primary_tumor/map_jsons"
 
 /// Special map path value for custom adminloaded stations.
 #define CUSTOM_MAP_PATH "custom"

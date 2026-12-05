@@ -7247,3 +7247,8 @@
 
 // PATHOLOGY ADDITION - modules live in modular_pathology/, see its README
 #include "modular_pathology\modular_pathology.dme"
+
+// PATHOLOGY ADDITION - private submodule. tools/build defines PATHOLOGY_PRIVATE when primary_tumor/primary_tumor.dme exists
+#ifdef PATHOLOGY_PRIVATE
+#include "primary_tumor\primary_tumor.dme"
+#endif
