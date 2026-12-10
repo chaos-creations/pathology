@@ -11,7 +11,7 @@
 
 
 /datum/map_template/outpost/New()
-	. = ..(path = "_maps/outpost/[name].dmm")
+	. = ..(path = mappath || "_maps/outpost/[name].dmm") // PATHOLOGY EDIT - malignant_tumor: outposts with a map outside _maps/outpost (original: "_maps/outpost/[name].dmm")
 
 /datum/map_template/outpost/hangar
 	var/dock_width

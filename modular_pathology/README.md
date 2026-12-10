@@ -41,6 +41,8 @@ Do not add these files to the `BEGIN_INCLUDE`/`END_INCLUDE` block of `shiptest.d
 (also for TGS builds) when `malignant_tumor/_malignant_tumor.dme` exists, so the build works without access to it.
 Its `/datum/modpack` has `hidden = TRUE` and is left out of the "Modpacks List" verb.
 Upstream edits made for it are public: keep as much as possible inside the submodule.
+Related upstream edits (search for `PATHOLOGY EDIT - malignant_tumor`): `tools/build/build.js` sets the define,
+`/datum/map_template/outpost/New()` uses `mappath` when set, so an outpost map can live in the submodule.
 
 ## Modpacks
 
