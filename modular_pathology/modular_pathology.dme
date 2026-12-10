@@ -2,6 +2,9 @@
 #include "_modpack.dm"
 #include "_modpacks.dm"
 
+// Map preview profile for the rmd map editor, compiled only by rmd.
+#include "_rmd/rmd_profile.dm"
+
 // create_modpack.bat adds new modpacks between these markers, sorted.
 // --- MODULES START --- //
 #include "cyrillic_fixes/_cyrillic_fixes.dme"

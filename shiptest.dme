@@ -12,6 +12,12 @@
 #define DEBUG
 // END_PREFERENCES
 
+// PATHOLOGY ADDITION START - rmd: its bake compiles like the build tool, which defines CBT
+#ifdef __DEMIR_BAKE__
+#define CBT
+#endif
+// PATHOLOGY ADDITION END
+
 // BEGIN_INCLUDE
 #include "__odlint.dm"
 #include "_maps\_basemap.dm"
