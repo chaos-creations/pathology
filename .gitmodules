@@ -1,0 +1,3 @@
+[submodule "modular_pathology/malignant_tumor"]
+	path = modular_pathology/malignant_tumor
+	url = ../malignant-tumor.git
