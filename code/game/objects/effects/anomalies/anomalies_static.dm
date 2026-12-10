@@ -38,13 +38,13 @@ GLOBAL_LIST_INIT(tvstatic_sayings, list(
 		var/obj/effect/mob_spawn/vicspawner = new stored_mob_spawner(src)
 		var/mob/living/carbon/victim = (vicspawner.spawned_mob_ref)?.resolve()
 		src.stored_mob = victim
-		victim.setOrganLoss(ORGAN_SLOT_BRAIN, 200)
-		victim.forceMove(src)
+		victim?.setOrganLoss(ORGAN_SLOT_BRAIN, 200) // PATHOLOGY EDIT - UPSTREAM FIX: the spawner may not make a mob (original: victim.)
+		victim?.forceMove(src) // PATHOLOGY EDIT - UPSTREAM FIX: the spawner may not make a mob (original: victim.)
 	if(prob(25) & !stored_mob)
 		var/obj/effect/mob_spawn/human/corpse/damaged/legioninfested/vicspawner = new (src)
 		var/mob/living/carbon/victim = (vicspawner.spawned_mob_ref)?.resolve()
 		src.stored_mob = victim
-		victim.forceMove(src)
+		victim?.forceMove(src) // PATHOLOGY EDIT - UPSTREAM FIX: the spawner may not make a mob (original: victim.)
 	. = ..()
 
 

@@ -25,7 +25,7 @@
 		return ..()
 
 /obj/structure/dresser/wrench_act(mob/living/user, obj/item/I)
-	. = ..()
+	. = ..() || TRUE // PATHOLOGY EDIT - UPSTREAM FIX: a cancelled use returned 0 and the tool went on to hit the dresser (original: . = ..())
 	to_chat(user, span_notice("You begin to [anchored ? "unwrench" : "wrench"] [src]."))
 	if(I.use_tool(src, user, 20, volume=50))
 		to_chat(user, span_notice("You successfully [anchored ? "unwrench" : "wrench"] [src]."))
@@ -33,7 +33,7 @@
 		return COMPONENT_BLOCK_TOOL_ATTACK
 
 /obj/structure/dresser/crowbar_act(mob/living/user, obj/item/I)
-	. = ..()
+	. = ..() || TRUE // PATHOLOGY EDIT - UPSTREAM FIX: a cancelled use returned 0 and the tool went on to hit the dresser (original: . = ..())
 	if(!anchored)
 		to_chat(user, span_notice("You begin to pull apart [src]."))
 		if(I.use_tool(src, user, 30, volume=50))

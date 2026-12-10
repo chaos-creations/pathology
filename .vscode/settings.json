@@ -9,7 +9,7 @@
 	"editor.tabSize": 4,
 	"eslint.nodePath": "./tgui/.yarn/sdks",
 	"eslint.workingDirectories": ["./tgui"],
-	"prettier.prettierPath": "./tgui/.yarn/sdks/prettier/index.js",
+	// PATHOLOGY REMOVAL - vscode: the Yarn PnP SDK patches require() in the extension host and breaks other extensions (original: "prettier.prettierPath": "./tgui/.yarn/sdks/prettier/index.js",)
 	"typescript.tsdk": "./tgui/.yarn/sdks/typescript/lib",
 	"typescript.enablePromptUseWorkspaceTsdk": true,
 	"search.exclude": {
@@ -71,5 +71,6 @@
 	"tgstationTestExplorer.project.defines": [
 		"#define ALL_TESTS",
 		"#define CIBUILDING"
-	]
+	],
+	"js/ts.tsdk.path": "./tgui/.yarn/sdks/typescript/lib"
 }

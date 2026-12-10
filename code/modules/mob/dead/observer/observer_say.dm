@@ -19,7 +19,7 @@
 	var/list/message_mods = list()
 	message = get_message_mods(message, message_mods)
 	if(client && (message_mods[RADIO_EXTENSION] == MODE_ADMIN || message_mods[RADIO_EXTENSION] == MODE_DEADMIN))
-		message = trim_left(copytext_char(message, length(message_mods[RADIO_KEY]) + 2))
+		message = trim_left(copytext_char(message, length_char(message_mods[RADIO_KEY]) + 2)) // PATHOLOGY EDIT - cyrillic_fixes: Cyrillic keys (original: length)
 		if(message_mods[RADIO_EXTENSION] == MODE_ADMIN)
 			client.cmd_admin_say(message)
 		else if(message_mods[RADIO_EXTENSION] == MODE_DEADMIN)

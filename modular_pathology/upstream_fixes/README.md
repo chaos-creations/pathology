@@ -1,0 +1,37 @@
+# upstream_fixes
+
+Temporary fixes for Shiptest bugs. Each one is dropped once Shiptest fixes the bug, and we take their version.
+
+## Adding a fix
+
+- If it can be an addition around upstream code (wrapper override calling `..()`, var override, new type), put it in
+  `code/<topic>.dm` here and include it in `_upstream_fixes.dme`.
+- If it changes lines inside an upstream proc, edit the upstream file in place and mark it, instead of copying the proc here:
+  `// PATHOLOGY EDIT - UPSTREAM FIX: <what> (original: <replaced code>)`
+  (redefining a proc on the same type makes `..()` call the upstream version, so a copied proc can't skip it).
+- Add a line to the list below either way.
+- Ideally open a PR or issue on Shiptest too, so the fix lands upstream and we can drop ours.
+
+## On an upstream merge
+
+Search for `UPSTREAM FIX`. For each entry, check whether upstream fixed it; if so, remove our fix
+(take upstream's side of the conflict, delete the file here) and the line below.
+
+## Current fixes
+
+Found while reviewing CeladonSS13/Shiptest (a Shiptest fork); checked against our code, reworked where theirs was wrong.
+
+| Where | Bug |
+| --- | --- |
+| `code/points_of_interest.dm` | `make_point_of_interest()` on an existing POI added it again: duplicates in the Orbit menu |
+| `code/chameleon_mutation.dm` | Losing the chameleon mutation kept its unarmed attack signal |
+| `code/modules/mob/living/silicon/ai/ai.dm` `wipe_core` | `tgui_alert()` without the user never showed; `New(loc)` re-ran the AI's own `New()` instead of making a core |
+| `code/modules/mob/living/carbon/life.dm` `set_heartattack` | A heart attack could not be stopped once `can_heartattack()` turned false (synthetic heart) |
+| `code/modules/language/codespeak.dm` | `grant_language()` got `TRUE` as `language_flags`: codespeak was granted as speech only |
+| `code/modules/mob/living/carbon/human/human.dm` strip menu | Pockets/ID/belt check of the chest was inverted against the species equip checks |
+| `code/game/objects/items/stacks/sheets/glass.dm` shard `welder_act` | The new sheet merges into a stack on the turf at `Initialize` and is deleted; merging it again runtimed |
+| `code/game/objects/structures/dresser.dm` | A cancelled wrench/crowbar use returned 0, so the tool went on to hit the dresser |
+| `code/modules/projectiles/projectile/beams.dm` emitter `on_hit` | Emitter beams powering a field generator set its floor on fire |
+| `code/modules/mob/living/simple_animal/bot/medbot.dm` | `get_path_to()` returns null when there is no path; `path.len` runtimed |
+| `code/game/objects/effects/anomalies/anomalies_static.dm` | Null victim when the spawner made no mob |
+| `code/game/machinery/hologram.dm` `hang_up` | The holopad UI did not update after hanging up |

@@ -123,13 +123,13 @@
 		return TRUE
 
 /mob/proc/check_for_custom_say_emote(message, list/mods)
-	var/customsaypos = findtext(message, "*")
+	var/customsaypos = findtext_char(message, "*") // PATHOLOGY EDIT - cyrillic_fixes: position in characters (original: findtext)
 	if(!customsaypos)
 		return message
 	if (is_banned_from(ckey, "Emote"))
-		return copytext(message, customsaypos + 1)
+		return copytext_char(message, customsaypos + 1) // PATHOLOGY EDIT - cyrillic_fixes: position in characters (original: copytext)
 	mods[MODE_CUSTOM_SAY_EMOTE] = lowertext(copytext_char(message, 1, customsaypos))
-	message = copytext(message, customsaypos + 1)
+	message = copytext_char(message, customsaypos + 1) // PATHOLOGY EDIT - cyrillic_fixes: position in characters (original: copytext)
 	if (!message)
 		mods[MODE_CUSTOM_SAY_ERASE_INPUT] = TRUE
 		message = "an interesting thing to say"
@@ -177,9 +177,9 @@
 		else if(key == ";" && !mods[MODE_HEADSET])
 			mods[MODE_HEADSET] = TRUE
 		else if((key in GLOB.department_radio_prefixes) && length(message) > length(key) + 1 && !mods[RADIO_EXTENSION])
-			mods[RADIO_KEY] = trimtext(lowertext(message[1 + length(key)] + message[2 + length(key)])) // Allows for two character radio keys
+			mods[RADIO_KEY] = trimtext(lowertext(copytext_char(message, 1 + length(key), 3 + length(key)))) // Allows for two character radio keys // PATHOLOGY EDIT - cyrillic_fixes: Cyrillic keys (original: message[1 + length(key)] + message[2 + length(key)])
 			mods[RADIO_EXTENSION] = GLOB.department_radio_keys[mods[RADIO_KEY]]
-			chop_to = length(mods[RADIO_KEY]) + 2
+			chop_to = length_char(mods[RADIO_KEY]) + 2 // PATHOLOGY EDIT - cyrillic_fixes: Cyrillic keys (original: length)
 		else if(key == "," && !mods[LANGUAGE_EXTENSION])
 			for(var/ld in GLOB.all_languages)
 				var/datum/language/LD = ld

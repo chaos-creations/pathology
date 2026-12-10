@@ -565,6 +565,8 @@
 
 /obj/projectile/beam/emitter/hitscan/on_hit(atom/target, blocked = FALSE)
 	. = ..()
+	if(istype(target, /obj/machinery/field/generator)) // PATHOLOGY ADDITION - UPSTREAM FIX: powering a field generator set its floor on fire
+		return
 	var/turf/targets_turf = target.loc
 	if(!isopenturf(targets_turf))
 		return

@@ -1,6 +1,26 @@
 {
 	"version": "0.2.0",
 	"configurations": [
+		// PATHOLOGY ADDITION START - vscode: F5 through the auxtools extension, it does not need the DreamMaker language server
+		{
+			"type": "auxtools",
+			"request": "launch",
+			"name": "Local server (DreamSeeker)",
+			"preLaunchTask": "Build for launch",
+			"dmb": "${workspaceFolder}/shiptest.dmb",
+			"server": "dreamseeker",
+			"byondPath": "C:/Program Files (x86)/BYOND/byond-515.1647"
+		},
+		{
+			"type": "auxtools",
+			"request": "launch",
+			"name": "Local server (DreamDaemon)",
+			"preLaunchTask": "Build for launch",
+			"dmb": "${workspaceFolder}/shiptest.dmb",
+			"server": "dreamdaemon",
+			"byondPath": "C:/Program Files (x86)/BYOND/byond-515.1647"
+		},
+		// PATHOLOGY ADDITION END
 		{
 			"type": "byond",
 			"request": "launch",

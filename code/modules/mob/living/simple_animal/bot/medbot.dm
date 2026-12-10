@@ -413,10 +413,10 @@
 		return
 
 	if(patient && path.len == 0 && (get_dist(src,patient) > 1))
-		path = get_path_to(src, patient, 30,id=access_card)
+		path = get_path_to(src, patient, 30,id=access_card) || list() // PATHOLOGY EDIT - UPSTREAM FIX: get_path_to() can return null (original: no || list())
 		mode = BOT_MOVING
 		if(!path.len) //try to get closer if you can't reach the patient directly
-			path = get_path_to(src, patient, 30,1,id=access_card)
+			path = get_path_to(src, patient, 30,1,id=access_card) || list() // PATHOLOGY EDIT - UPSTREAM FIX: get_path_to() can return null (original: no || list())
 			if(!path.len) //Do not chase a patient we cannot reach.
 				soft_reset()
 

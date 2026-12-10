@@ -24,6 +24,18 @@
 			"dependsOn": "dm: reparse",
 			"label": "Build All"
 		},
+		// PATHOLOGY ADDITION START - vscode: build without "dm: reparse", which waits for the DreamMaker language server
+		{
+			"type": "process",
+			"command": "tools/build/build",
+			"windows": {
+				"command": ".\\tools\\build\\build.bat"
+			},
+			"problemMatcher": [],
+			"group": "build",
+			"label": "Build for launch"
+		},
+		// PATHOLOGY ADDITION END
 		{
 			"type": "dreammaker",
 			"dme": "shiptest.dme",

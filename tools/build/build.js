@@ -82,6 +82,7 @@ export const DmTarget = new Juke.Target({
   inputs: [
     "_maps/map_files/**",
     "code/**",
+    "modular_pathology/**", // PATHOLOGY ADDITION - rebuild when modpacks change
     "html/**",
     "icons/**",
     "interface/**",

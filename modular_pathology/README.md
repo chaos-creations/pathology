@@ -1,0 +1,47 @@
+# modular_pathology
+
+Pathology-specific code, kept apart from upstream (Shiptest) to make upstream merges easy.
+
+## Layout
+
+```
+modular_pathology/
+  modular_pathology.dme        includes _modpack.dm, _modpacks.dm and every modpack; itself included at the end of shiptest.dme
+  _modpack.dm                  /datum/modpack: name, desc, author, pre_initialize/initialize/post_initialize hooks
+  _modpacks.dm                 SSmodpacks (inits every /datum/modpack subtype) and the "Modpacks List" OOC verb
+  create_modpack.bat           makes a new modpack from example/ and includes it
+  example/                     template, not compiled
+  <modpack>/
+    _<modpack>.dm              /datum/modpack/<modpack> with name/desc/author
+    _<modpack>.dme             includes _<modpack>.dm and the modpack's files
+    code/*.dm
+```
+
+New modpack: run `create_modpack.bat`, then fill in `desc` in `_<modpack>.dm`.
+A new `.dm` file compiles only once it is included in its modpack's `.dme`.
+Do not add these files to the `BEGIN_INCLUDE`/`END_INCLUDE` block of `shiptest.dme`: the DME editor rewrites that block.
+
+## Rules
+
+- Prefer a module: new types, proc overrides (`/datum/x/proc_name()` with `..()`), extra list entries in `PreInit`/`Initialize`.
+- Edit upstream files only when a module cannot do it (`#define`s, global procs, TypeScript, inline HTML/JS). Mark every such edit so it is easy to spot when merging upstream:
+  - one line: `// PATHOLOGY EDIT - <modpack>: <reason> (original: <replaced code>)`
+    (or `PATHOLOGY ADDITION`/`PATHOLOGY REMOVAL`, without `original:`)
+  - several lines: `// PATHOLOGY EDIT START - <modpack>: <reason>` ... `// PATHOLOGY EDIT END`; put `(original: ...)`
+    in the `START` line when the replaced code is short
+  - `<modpack>` is the folder name of the modpack the edit belongs to. An edit outside every modpack (build wiring)
+    names its topic instead.
+  - `original:` holds the replaced code: the whole line, or only the changed part when that is unambiguous.
+- Fixes for Shiptest bugs go to the `upstream_fixes` modpack and are marked `UPSTREAM FIX`; see its README.
+
+## Modpacks
+
+- `upstream_fixes`: temporary fixes for Shiptest bugs, list in `upstream_fixes/README.md`.
+
+- `cyrillic_fixes`: Russian layout aliases for radio and saymode keys (`:к` right hand, `:с` emergency, `:и` binary,
+  `:п` changeling, ...), built from every Latin key when modpacks initialize, so new upstream keys get one too.
+  Related upstream edits (search for `PATHOLOGY EDIT START - cyrillic_fixes` / `PATHOLOGY EDIT - cyrillic_fixes`):
+  `get_message_mods` (mob and observer) reads radio keys by characters, `check_for_custom_say_emote` finds `*` by characters,
+  `strip_html_simple` and `stripped_multiline_input` cut by characters,
+  the keybinding capture window uses the physical key for letters, tgui-say recognises Cyrillic radio prefixes.
+  The cp1251 mojibake aliases in `GLOB.department_radio_keys` (`"ê"`, ...) are upstream's and left alone.

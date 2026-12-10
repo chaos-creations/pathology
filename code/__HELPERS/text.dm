@@ -23,7 +23,7 @@
 //Simply removes < and > and limits the length of the message
 /proc/strip_html_simple(t,limit=MAX_MESSAGE_LEN)
 	var/list/strip_chars = list("<",">")
-	t = copytext(t,1,limit)
+	t = copytext_char(t,1,limit) // PATHOLOGY EDIT - cyrillic_fixes: limit in characters (original: copytext)
 	for(var/char in strip_chars)
 		var/index = findtext(t, char)
 		while(index)
@@ -106,7 +106,7 @@
 /proc/stripped_multiline_input(mob/user, message = "", title = "", default = "", max_length=MAX_MESSAGE_LEN, no_trim=FALSE)
 	var/name = input(user, message, title, default) as message|null
 	if(no_trim)
-		return copytext(html_encode(name), 1, max_length)
+		return copytext_char(html_encode(name), 1, max_length) // PATHOLOGY EDIT - cyrillic_fixes: limit in characters (original: copytext)
 	else
 		return trim(html_encode(name), max_length)
 

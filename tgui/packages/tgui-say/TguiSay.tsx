@@ -22,7 +22,7 @@ type State = {
   size: WINDOW_SIZES;
 };
 
-const CHANNEL_REGEX = /^:\w\s/;
+const CHANNEL_REGEX = /^:[\wА-Яа-яЁё]\s/; // PATHOLOGY EDIT - cyrillic_fixes: Cyrillic radio prefixes (original: /^:\w\s/)
 
 export class TguiSay extends Component<{}, State> {
   private channelIterator: ChannelIterator;
@@ -168,7 +168,11 @@ export class TguiSay extends Component<{}, State> {
 
   handleIncrementChannel() {
     // Binary talk is a special case, tell byond to show thinking indicators
-    if (this.channelIterator.isSay() && this.currentPrefix === ':b ') {
+    // PATHOLOGY EDIT - cyrillic_fixes: Cyrillic binary prefix (original: if (this.channelIterator.isSay() && this.currentPrefix === ':b ') {)
+    if (
+      this.channelIterator.isSay() &&
+      (this.currentPrefix === ':b ' || this.currentPrefix === ':и ')
+    ) {
       this.messages.channelIncrementMsg(true);
     }
 
@@ -188,7 +192,12 @@ export class TguiSay extends Component<{}, State> {
     const typed = this.innerRef.current?.value;
 
     // If we're typing, send the message
-    if (this.channelIterator.isVisible() && this.currentPrefix !== ':b ') {
+    // PATHOLOGY EDIT - cyrillic_fixes: Cyrillic binary prefix (original: if (this.channelIterator.isVisible() && this.currentPrefix !== ':b ') {)
+    if (
+      this.channelIterator.isVisible() &&
+      this.currentPrefix !== ':b ' &&
+      this.currentPrefix !== ':и '
+    ) {
       this.messages.typingMsg();
     }
 
@@ -212,7 +221,8 @@ export class TguiSay extends Component<{}, State> {
     }
 
     // If we're in binary, hide the thinking indicator
-    if (prefix === ':b ') {
+    // PATHOLOGY EDIT - cyrillic_fixes: Cyrillic binary prefix (original: if (prefix === ':b ') {)
+    if (prefix === ':b ' || prefix === ':и ') {
       Byond.sendMessage('thinking', { visible: false });
     }
 

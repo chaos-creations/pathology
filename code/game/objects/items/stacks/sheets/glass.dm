@@ -348,7 +348,7 @@ GLOBAL_LIST_INIT(plastitaniumglass_recipes, list(
 	if(I.use_tool(src, user, 0, volume=50))
 		var/obj/item/stack/sheet/NG = new weld_material(user.loc)
 		for(var/obj/item/stack/sheet/G in user.loc)
-			if(G == NG)
+			if(G == NG || QDELETED(NG)) // PATHOLOGY EDIT - UPSTREAM FIX: NG already merged into a stack here on Initialize and was deleted (original: if(G == NG))
 				continue
 			if(G.amount >= G.max_amount)
 				continue

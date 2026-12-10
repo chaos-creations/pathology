@@ -428,6 +428,7 @@ Possible to do for anyone motivated enough:
 		if("hang_up")
 			if(outgoing_call)
 				outgoing_call.Disconnect(src)
+				return TRUE // PATHOLOGY ADDITION - UPSTREAM FIX: the UI did not update after hanging up
 
 /obj/machinery/holopad/proc/get_pad_name()
 	if(name_override)

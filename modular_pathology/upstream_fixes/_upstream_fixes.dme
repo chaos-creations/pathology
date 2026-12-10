@@ -1,0 +1,4 @@
+#include "_upstream_fixes.dm"
+
+#include "code/chameleon_mutation.dm"
+#include "code/points_of_interest.dm"
