@@ -26,6 +26,13 @@ Juke.setup({ file: import.meta.url }).then((code) => {
 
 const DME_NAME = "shiptest";
 
+// PATHOLOGY ADDITION START - malignant_tumor: compile the private modpack when its submodule is checked out
+const pathologyPrivateDefines = () =>
+  fs.existsSync("modular_pathology/malignant_tumor/_malignant_tumor.dme")
+    ? ["PATHOLOGY_PRIVATE"]
+    : [];
+// PATHOLOGY ADDITION END
+
 export const DefineParameter = new Juke.Parameter({
   type: "string[]",
   alias: "D",
@@ -97,7 +104,7 @@ export const DmTarget = new Juke.Target({
   },
   executes: async ({ get }) => {
     await DreamMaker(`${DME_NAME}.dme`, {
-      defines: ["CBT", ...get(DefineParameter)],
+      defines: ["CBT", ...pathologyPrivateDefines(), ...get(DefineParameter)], // PATHOLOGY EDIT - malignant_tumor: private modpack define (original: defines: ["CBT", ...get(DefineParameter)],)
       warningsAsErrors: get(WarningParameter).includes("error"),
       ignoreWarningCodes: get(NoWarningParameter),
       namedDmVersion: get(DmVersionParameter),
@@ -118,7 +125,7 @@ export const DmTestTarget = new Juke.Target({
   executes: async ({ get }) => {
     fs.copyFileSync(`${DME_NAME}.dme`, `${DME_NAME}.test.dme`);
     await DreamMaker(`${DME_NAME}.test.dme`, {
-      defines: ["CBT", "CIBUILDING", ...get(DefineParameter)],
+      defines: ["CBT", "CIBUILDING", ...pathologyPrivateDefines(), ...get(DefineParameter)], // PATHOLOGY EDIT - malignant_tumor: private modpack define (original: defines: ["CBT", "CIBUILDING", ...get(DefineParameter)],)
       warningsAsErrors: get(WarningParameter).includes("error"),
       ignoreWarningCodes: get(NoWarningParameter),
       namedDmVersion: get(DmVersionParameter),
@@ -377,7 +384,7 @@ export const TgsTarget = new Juke.Target({
   dependsOn: [TguiTarget],
   executes: async () => {
     Juke.logger.info("Prepending TGS & CBT define");
-    prependDefines("TGS", "CBT");
+    prependDefines("TGS", "CBT", ...pathologyPrivateDefines()); // PATHOLOGY EDIT - malignant_tumor: private modpack define (original: prependDefines("TGS", "CBT");)
   },
 });
 

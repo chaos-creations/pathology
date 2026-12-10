@@ -34,6 +34,14 @@ Do not add these files to the `BEGIN_INCLUDE`/`END_INCLUDE` block of `shiptest.d
   - `original:` holds the replaced code: the whole line, or only the changed part when that is unambiguous.
 - Fixes for Shiptest bugs go to the `upstream_fixes` modpack and are marked `UPSTREAM FIX`; see its README.
 
+## Private modpack
+
+`malignant_tumor/` is a git submodule of the private repo `chaos-creations/malignant-tumor`, same layout as any modpack.
+`modular_pathology.dme` includes it only under `#ifdef PATHOLOGY_PRIVATE`; `tools/build/build.js` sets that define
+(also for TGS builds) when `malignant_tumor/_malignant_tumor.dme` exists, so the build works without access to it.
+Its `/datum/modpack` has `hidden = TRUE` and is left out of the "Modpacks List" verb.
+Upstream edits made for it are public: keep as much as possible inside the submodule.
+
 ## Modpacks
 
 - `upstream_fixes`: temporary fixes for Shiptest bugs, list in `upstream_fixes/README.md`.

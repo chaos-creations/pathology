@@ -43,6 +43,8 @@ SUBSYSTEM_DEF(modpacks)
 	var/list/content = list("<center><b><font size=3>Modpacks</font></b></center><hr>")
 	for(var/modpack_name in SSmodpacks.loaded_modpacks)
 		var/datum/modpack/package = SSmodpacks.loaded_modpacks[modpack_name]
+		if(package.hidden)
+			continue
 		content += "<div class='statusDisplay'><center><b>[html_encode(package.name)]</b></center>"
 		if(package.desc)
 			content += "<br>Description: [html_encode(package.desc)]"

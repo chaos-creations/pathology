@@ -7,3 +7,8 @@
 #include "cyrillic_fixes/_cyrillic_fixes.dme"
 #include "upstream_fixes/_upstream_fixes.dme"
 // --- MODULES END --- //
+
+// Private modpack, submodule chaos-creations/malignant-tumor. build.js defines PATHOLOGY_PRIVATE when it is checked out.
+#ifdef PATHOLOGY_PRIVATE
+#include "malignant_tumor/_malignant_tumor.dme"
+#endif
