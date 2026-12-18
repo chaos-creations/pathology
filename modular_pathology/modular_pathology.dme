@@ -12,6 +12,21 @@
 // --- MODULES END --- //
 
 // Private modpack, submodule chaos-creations/malignant-tumor. build.js defines PATHOLOGY_PRIVATE when it is checked out.
+// Map editors and the language server (SpacemanDMM parser) don't get the define: they check for the file instead.
+#ifdef SPACEMAN_DMM
+#if fexists("malignant_tumor/_malignant_tumor.dme")
+#define PATHOLOGY_PRIVATE
+#endif
+#endif
 #ifdef PATHOLOGY_PRIVATE
 #include "malignant_tumor/_malignant_tumor.dme"
 #endif
+// BEGIN_INTERNALS
+// END_INTERNALS
+// BEGIN_FILE_DIR
+#define FILE_DIR .
+// END_FILE_DIR
+// BEGIN_PREFERENCES
+// END_PREFERENCES
+// BEGIN_INCLUDE
+// END_INCLUDE

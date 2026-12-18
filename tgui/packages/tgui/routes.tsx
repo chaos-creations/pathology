@@ -83,6 +83,7 @@ export const getRoutedComponent = (store: Store) => {
     (name: string) => `./${name}.js`,
     (name: string) => `./${name}/index.tsx`,
     (name: string) => `./${name}/index.js`,
+    (name: string) => `./private/${name}.tsx`, // PATHOLOGY ADDITION - malignant_tumor: private interfaces copied by tools/build/build.js
   ];
   let esModule;
   while (!esModule && interfacePathBuilders.length > 0) {

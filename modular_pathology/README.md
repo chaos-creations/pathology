@@ -39,10 +39,14 @@ Do not add these files to the `BEGIN_INCLUDE`/`END_INCLUDE` block of `shiptest.d
 `malignant_tumor/` is a git submodule of the private repo `chaos-creations/malignant-tumor`, same layout as any modpack.
 `modular_pathology.dme` includes it only under `#ifdef PATHOLOGY_PRIVATE`; `tools/build/build.js` sets that define
 (also for TGS builds) when `malignant_tumor/_malignant_tumor.dme` exists, so the build works without access to it.
+SpacemanDMM-based tools (StrongDMM, rmd, the language server) define it themselves when that file exists, so they see its types.
 Its `/datum/modpack` has `hidden = TRUE` and is left out of the "Modpacks List" verb.
 Upstream edits made for it are public: keep as much as possible inside the submodule.
 Related upstream edits (search for `PATHOLOGY EDIT - malignant_tumor`): `tools/build/build.js` sets the define,
 `/datum/map_template/outpost/New()` uses `mappath` when set, so an outpost map can live in the submodule.
+TGUI interfaces of the submodule live in `malignant_tumor/tgui/interfaces/`: every `tools/build/build.js` run copies them to
+`tgui/packages/tgui/interfaces/private/` (gitignored), and `tgui/packages/tgui/routes.tsx` looks interfaces up there too.
+Edit the submodule copy: lint fixes and the dev server act on the copy, and the next build overwrites it.
 
 ## Modpacks
 

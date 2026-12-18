@@ -205,3 +205,6 @@ check_regex_output.txt
 
 # Autowiki
 /tools/autowiki/node_modules
+
+# PATHOLOGY ADDITION - malignant_tumor: private TGUI interfaces copied by tools/build/build.js
+/tgui/packages/tgui/interfaces/private/
