@@ -62,4 +62,7 @@ Edit the submodule copy: lint fixes and the dev server act on the copy, and the 
   the keybinding capture window uses the physical key for letters, tgui-say recognises Cyrillic radio prefixes.
   `GLOB.sign_language_words` is replaced with a version that also matches Cyrillic letters (one-handed signing);
   compare it with `code/_globalvars/regexes.dm` after upstream merges.
+  Speech effects work on Cyrillic text: `slur`, `stutter`, `muffle` and `unintelligize` are edited in place, the lizard, fly and snail tongues
+  and tongueless speech are overridden in `code/speech_effects.dm` (the snail one replaces the upstream proc).
+  `is_uppercase` knows lowercase Cyrillic, so Russian speech in an unknown language is not shown in capitals.
   The cp1251 mojibake aliases in `GLOB.department_radio_keys` (`"ê"`, ...) are upstream's and left alone.

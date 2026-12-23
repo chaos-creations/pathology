@@ -808,7 +808,7 @@ GLOBAL_LIST_INIT(binary, list("0","1"))
 	return uppertext(pick(GLOB.alphabet))
 
 /proc/unintelligize(message)
-	var/regex/word_boundaries = regex(@"\b[\S]+\b", "g")
+	var/regex/word_boundaries = regex(@"[\wА-Яа-яЁё](?:\S*[\wА-Яа-яЁё])?", "g") // PATHOLOGY EDIT - cyrillic_fixes: \b knows only Latin words, Cyrillic messages came out empty (original: @"\b[\S]+\b")
 	var/prefix = message[1]
 	if(prefix == ";")
 		message = copytext(message, 1 + length(prefix))
@@ -935,7 +935,7 @@ GLOBAL_LIST_INIT(binary, list("0","1"))
 
 /// Checks if the passed string is all uppercase, ignoring punctuation and numbers and symbols
 /proc/is_uppercase(input)
-	var/static/regex/lowercase_regex = new(@"[a-z]", "g")
+	var/static/regex/lowercase_regex = new(@"[a-zа-яё]") // PATHOLOGY EDIT - cyrillic_fixes: lowercase Cyrillic counted as uppercase; with "g" a repeated check of one word resumed after the last match (original: new(@"[a-z]", "g"))
 	if(lowercase_regex.Find(input))
 		return FALSE
 	return TRUE

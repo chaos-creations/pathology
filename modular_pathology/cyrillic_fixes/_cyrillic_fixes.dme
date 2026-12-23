@@ -2,3 +2,4 @@
 
 #include "code/saymodes.dm"
 #include "code/sign_language.dm"
+#include "code/speech_effects.dm"

@@ -144,6 +144,7 @@
 				newletter = "oo"
 			else if(lowerletter == "c")
 				newletter = "k"
+			newletter = GLOB.cyrillic_slur_sounds[lowerletter] || newletter // PATHOLOGY ADDITION - cyrillic_fixes: slurred Cyrillic sounds
 		switch(rand(1, 20))
 			if(1)
 				newletter += "'"
@@ -210,7 +211,7 @@
 	. = ""
 	var/newletter = ""
 	var/rawchar = ""
-	var/static/regex/mmph_exempt = regex(@@[aeiouyAEIOUYmnhfMNHF "'()[\]{}.!?,:;_`~-]@)
+	var/static/regex/mmph_exempt = regex(@@[aeiouyAEIOUYmnhfMNHFаеёиоуыэюяйьъмнхфАЕЁИОУЫЭЮЯЙЬЪМНХФ "'()[\]{}.!?,:;_`~-]@) // PATHOLOGY EDIT - cyrillic_fixes: Cyrillic letters (original: no Cyrillic letters)
 	for(var/i = 1, i <= leng, i += length(rawchar))
 		rawchar = newletter = phrase[i]
 		if(!mmph_exempt.Find(rawchar))
@@ -218,6 +219,7 @@
 				newletter = pick("M","N","H","F")
 			else
 				newletter = pick("m","n","h","f")
+			newletter = muffle_cyrillic_letter(rawchar) || newletter // PATHOLOGY ADDITION - cyrillic_fixes: Cyrillic letters are muffled into Cyrillic ones
 		. += newletter
 
 	return sanitize(.)
@@ -229,7 +231,7 @@
 	. = ""
 	var/newletter = ""
 	var/rawchar = ""
-	var/static/regex/nostutter = regex(@@[aeiouAEIOU "'()[\]{}.!?,:;_`~-]@)
+	var/static/regex/nostutter = regex(@@[aeiouAEIOUаеёиоуыэюяьъАЕЁИОУЫЭЮЯЬЪ "'()[\]{}.!?,:;_`~-]@) // PATHOLOGY EDIT - cyrillic_fixes: Cyrillic vowels and signs (original: no Cyrillic letters)
 	for(var/i = 1, i <= leng, i += length(rawchar))
 		rawchar = newletter = phrase[i]
 		if(prob(70) && !nostutter.Find(rawchar))
