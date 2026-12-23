@@ -68,7 +68,7 @@
 			to_chat(user, span_warning("You are not capable of wearing underwear."))
 			return
 
-		var/choice = input(user, "Underwear, Undershirt, or Socks?", "Changing") as null|anything in list("Underwear", "Underwear Color", "Undershirt", "Undershirt Color", "Socks", "Socks Color")
+		var/choice = input(user, "Underwear, Undershirt, or Socks?", "Changing") as null|anything in list("Underwear", "Underwear Color", "Undershirt", "Undershirt Color", "Socks", "Socks Color") + get_extra_choices() // PATHOLOGY EDIT - malignant_tumor: choices for modpack slots (original: no get_extra_choices())
 
 		//fun future project: make this a radial selection
 		if(!Adjacent(user))
@@ -98,9 +98,23 @@
 				var/new_socks_color = input(H, "Choose your socks color", "Socks Color","#"+H.socks_color) as color|null
 				if(new_socks_color)
 					H.socks_color = sanitize_hexcolor(new_socks_color)
+			// PATHOLOGY ADDITION START - malignant_tumor: choices for modpack slots
+			else
+				handle_extra_choice(H, choice)
+			// PATHOLOGY ADDITION END
 
 		add_fingerprint(H)
 		H.update_body()
+
+// PATHOLOGY ADDITION START - malignant_tumor: choices for modpack slots
+/// Extra options for the dresser menu.
+/obj/structure/dresser/proc/get_extra_choices()
+	return list()
+
+/// Handles a menu option from get_extra_choices().
+/obj/structure/dresser/proc/handle_extra_choice(mob/living/carbon/human/user, choice)
+	return
+// PATHOLOGY ADDITION END
 
 /obj/structure/dresser/wall
 	name = "drawers"

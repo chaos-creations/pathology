@@ -26,20 +26,25 @@ Juke.setup({ file: import.meta.url }).then((code) => {
 
 const DME_NAME = "shiptest";
 
-// PATHOLOGY ADDITION START - malignant_tumor: compile the private modpack and copy its TGUI interfaces when its submodule is checked out
+// PATHOLOGY ADDITION START - malignant_tumor: compile the private modpacks and copy their TGUI interfaces when its submodule is checked out
 const pathologyPrivateDefines = () =>
   fs.existsSync("modular_pathology/malignant_tumor/_malignant_tumor.dme")
     ? ["PATHOLOGY_PRIVATE"]
     : [];
 
-const PRIVATE_TGUI_SOURCE = "modular_pathology/malignant_tumor/tgui/interfaces";
+const PRIVATE_MODPACKS = "modular_pathology/malignant_tumor";
 const PRIVATE_TGUI_TARGET = "tgui/packages/tgui/interfaces/private";
 fs.rmSync(PRIVATE_TGUI_TARGET, { recursive: true, force: true });
-if (fs.existsSync(PRIVATE_TGUI_SOURCE)) {
-  fs.cpSync(PRIVATE_TGUI_SOURCE, PRIVATE_TGUI_TARGET, {
-    recursive: true,
-    preserveTimestamps: true,
-  });
+if (fs.existsSync(PRIVATE_MODPACKS)) {
+  for (const modpack of fs.readdirSync(PRIVATE_MODPACKS)) {
+    const source = `${PRIVATE_MODPACKS}/${modpack}/tgui/interfaces`;
+    if (fs.existsSync(source)) {
+      fs.cpSync(source, PRIVATE_TGUI_TARGET, {
+        recursive: true,
+        preserveTimestamps: true,
+      });
+    }
+  }
 }
 // PATHOLOGY ADDITION END
 

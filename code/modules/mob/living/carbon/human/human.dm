@@ -189,6 +189,7 @@
 		dat += "&nbsp;<A href='byond://?src=[REF(src)];pockets=right'>[(r_store && !(r_store.item_flags & ABSTRACT)) ? "Right (Full)" : "<font color=grey>Right (Empty)</font>"]</A></td></tr>"
 		dat += "<tr><td>&nbsp;&#8627;<B>ID:</B></td><td><A href='byond://?src=[REF(src)];item=[ITEM_SLOT_ID]'>[(wear_id && !(wear_id.item_flags & ABSTRACT)) ? wear_id : "<font color=grey>Empty</font>"]</A></td></tr>"
 
+	dat += get_extra_inv_rows(obscured) // PATHOLOGY ADDITION - malignant_tumor: rows for modpack slots
 	if(handcuffed)
 		dat += "<tr><td><B>Handcuffed:</B> <A href='byond://?src=[REF(src)];item=[ITEM_SLOT_HANDCUFFED]'>Remove</A></td></tr>"
 	if(legcuffed)
@@ -201,6 +202,12 @@
 	var/datum/browser/popup = new(user, "mob[REF(src)]", "[src]", 440, 510)
 	popup.set_content(dat.Join())
 	popup.open()
+
+// PATHOLOGY ADDITION START - malignant_tumor: rows for modpack slots
+/// Extra HTML table rows for show_inv().
+/mob/living/carbon/human/proc/get_extra_inv_rows(list/obscured)
+	return
+// PATHOLOGY ADDITION END
 
 // called when something steps onto a human
 // this could be made more general, but for now just handle mulebot

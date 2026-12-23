@@ -265,6 +265,11 @@
 	nodes = new /list(device_type)
 	SetInitDirections()
 
+// Created in New(), and update_overlays() has no null check for it.
+/obj/machinery/atmospherics/pipe/manifold4w/demir_prepare_state()
+	..()
+	center = mutable_appearance(icon, "manifold4w_center")
+
 // Same as the area colours in the fixture's Initialize(). The roundstart breakage roll is left out.
 /obj/machinery/light/demir_prepare_state()
 	..()

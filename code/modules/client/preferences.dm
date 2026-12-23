@@ -469,6 +469,8 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				dat += "<b>Undershirt Color:</b><br><span style='border: 1px solid #161616; background-color: #[undershirt_color];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=undershirt_color;task=input'>Change</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=toggle_random;random_type=[RANDOM_UNDERSHIRT_COLOR]'>[(randomise[RANDOM_UNDERSHIRT_COLOR]) ? "Lock" : "Unlock"]</A><br>"
 
+				dat += get_extra_underwear_choices() // PATHOLOGY ADDITION - malignant_tumor: choices for modpack slots
+
 				dat += "<b>Socks:</b><br><a href ='byond://?_src_=prefs;preference=socks;task=input'>[socks]</a>"
 				dat += "<a href='byond://?_src_=prefs;preference=toggle_random;random_type=[RANDOM_SOCKS]'>[(randomise[RANDOM_SOCKS]) ? "Lock" : "Unlock"]</A><br>"
 
@@ -1632,6 +1634,12 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 		var/client/C = usr.client
 		if(C)
 			C.clear_character_previews()
+
+// PATHOLOGY ADDITION START - malignant_tumor: choices for modpack slots
+/// Extra HTML for the underwear section of ShowChoices().
+/datum/preferences/proc/get_extra_underwear_choices()
+	return
+// PATHOLOGY ADDITION END
 
 /datum/preferences/proc/process_link(mob/user, list/href_list)
 	if(href_list["bancheck"])

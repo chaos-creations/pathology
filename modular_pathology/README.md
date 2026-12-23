@@ -34,17 +34,19 @@ Do not add these files to the `BEGIN_INCLUDE`/`END_INCLUDE` block of `shiptest.d
   - `original:` holds the replaced code: the whole line, or only the changed part when that is unambiguous.
 - Fixes for Shiptest bugs go to the `upstream_fixes` modpack and are marked `UPSTREAM FIX`; see its README.
 
-## Private modpack
+## Private modpacks
 
-`malignant_tumor/` is a git submodule of the private repo `chaos-creations/malignant-tumor`, same layout as any modpack.
+`malignant_tumor/` is a git submodule of the private repo `chaos-creations/malignant-tumor`: a folder of private modpacks,
+each with the same layout as a public one; `malignant_tumor/_malignant_tumor.dme` includes their `.dme` files.
 `modular_pathology.dme` includes it only under `#ifdef PATHOLOGY_PRIVATE`; `tools/build/build.js` sets that define
 (also for TGS builds) when `malignant_tumor/_malignant_tumor.dme` exists, so the build works without access to it.
 SpacemanDMM-based tools (StrongDMM, rmd, the language server) define it themselves when that file exists, so they see its types.
-Its `/datum/modpack` has `hidden = TRUE` and is left out of the "Modpacks List" verb.
+Their `/datum/modpack` types have `hidden = TRUE` and are left out of the "Modpacks List" verb.
 Upstream edits made for it are public: keep as much as possible inside the submodule.
 Related upstream edits (search for `PATHOLOGY EDIT - malignant_tumor`): `tools/build/build.js` sets the define,
-`/datum/map_template/outpost/New()` uses `mappath` when set, so an outpost map can live in the submodule.
-TGUI interfaces of the submodule live in `malignant_tumor/tgui/interfaces/`: every `tools/build/build.js` run copies them to
+`/datum/map_template/outpost/New()` uses `mappath` when set, so an outpost map can live in the submodule,
+and empty hook procs in the strip window (`human.dm`), the preferences (`preferences.dm`) and the dresser (`dresser.dm`) let a private modpack add options.
+TGUI interfaces of a private modpack live in `malignant_tumor/<modpack>/tgui/interfaces/`: every `tools/build/build.js` run copies them to
 `tgui/packages/tgui/interfaces/private/` (gitignored), and `tgui/packages/tgui/routes.tsx` looks interfaces up there too.
 Edit the submodule copy: lint fixes and the dev server act on the copy, and the next build overwrites it.
 
