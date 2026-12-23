@@ -60,4 +60,6 @@ Edit the submodule copy: lint fixes and the dev server act on the copy, and the 
   `get_message_mods` (mob and observer) reads radio keys by characters, `check_for_custom_say_emote` finds `*` by characters,
   `strip_html_simple` and `stripped_multiline_input` cut by characters,
   the keybinding capture window uses the physical key for letters, tgui-say recognises Cyrillic radio prefixes.
+  `GLOB.sign_language_words` is replaced with a version that also matches Cyrillic letters (one-handed signing);
+  compare it with `code/_globalvars/regexes.dm` after upstream merges.
   The cp1251 mojibake aliases in `GLOB.department_radio_keys` (`"ê"`, ...) are upstream's and left alone.
