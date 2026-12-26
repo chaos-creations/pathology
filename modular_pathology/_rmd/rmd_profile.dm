@@ -77,6 +77,7 @@
 	InitGlobalem_block_color()
 	InitGlobalareas_by_type()
 	InitGlobalcable_colors()
+	InitGlobalmarker_beacon_colors()
 
 // Profile
 
@@ -298,6 +299,13 @@
 		icon_state = "[initial(icon_state)]-on"
 		light_on = TRUE
 
+// Same light color as in update_appearance(). An unset or unknown color is random in game and keeps the default look.
+/obj/structure/marker_beacon/demir_prepare_state()
+	..()
+	var/list/beacon_colors = GLOB.marker_beacon_colors
+	if(picked_color && beacon_colors[picked_color])
+		light_color = beacon_colors[picked_color]
+
 // Cables read d1 and d2 from the mapped icon_state in Initialize().
 /obj/structure/cable/demir_prepare_state()
 	..()
@@ -321,6 +329,47 @@
 
 /obj/structure/cable/demir_bake_appearance()
 	update_appearance()
+	return ..()
+
+/obj/structure/marker_beacon/demir_bake_appearance()
+	var/list/beacon_colors = GLOB.marker_beacon_colors
+	if(picked_color && beacon_colors[picked_color])
+		update_icon_state()
+	return ..()
+
+// Plated catwalks turn smoothing off and add the tile frame in update_appearance().
+/obj/structure/catwalk/demir_bake_appearance()
+	update_appearance()
+	return ..()
+
+// These turfs swap to a larger smoothed icon and center it in Initialize().
+// Some already have the offset in the map view (MAP_SWITCH). A baked pixel_x replaces that value, a transform would add to it.
+/turf/proc/demir_bake_smooth_icon(new_icon, offset)
+	var/datum/demir/shiptest/profile = demir_profile()
+	if(!new_icon || !(smoothing_flags & (SMOOTH_CORNERS | SMOOTH_BITMASK)))
+		return
+	// With smoothing off, only turfs mapped with the large icon need centering.
+	if(!profile.smooth && icon != new_icon)
+		return
+	icon = new_icon
+	pixel_x = offset
+	pixel_y = offset
+
+/turf/open/floor/plating/asteroid/demir_bake_appearance()
+	demir_bake_smooth_icon(smooth_icon, -19)
+	return ..()
+
+// The game picks one of smooth_icons at random.
+/turf/open/floor/plating/asteroid/snow/demir_bake_appearance()
+	demir_bake_smooth_icon(smooth_icons[1], -19)
+	return ..()
+
+/turf/open/floor/grass/ship/demir_bake_appearance()
+	demir_bake_smooth_icon(smooth_icon, -19)
+	return ..()
+
+/turf/open/floor/plating/ashplanet/demir_bake_appearance()
+	demir_bake_smooth_icon(smooth_icon, -4)
 	return ..()
 
 /obj/structure/closet/demir_bake_appearance()

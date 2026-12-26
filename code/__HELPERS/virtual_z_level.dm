@@ -23,6 +23,12 @@
 		return 0
 	return my_turf.virtual_z
 
+// PATHOLOGY ADDITION START - malignant_tumor: extra ship decks
+/// Virtual z used by announcements and the crew monitor: the ship's own level for everything on its extra deck.
+/atom/proc/get_ship_z()
+	return virtual_z()
+// PATHOLOGY ADDITION END
+
 /atom/proc/get_virtual_level()
 	RETURN_TYPE(/datum/virtual_level)
 	return

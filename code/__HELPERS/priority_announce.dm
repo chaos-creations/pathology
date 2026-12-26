@@ -47,7 +47,7 @@
 		if(isnewplayer(M) || !M.can_hear())
 			continue
 
-		if(zlevel && (M.virtual_z() != zlevel)) // If a z-level is specified and the mob's z does not equal it
+		if(zlevel && (M.get_ship_z() != zlevel)) // PATHOLOGY EDIT - malignant_tumor: extra ship decks (original: M.virtual_z()) // If a z-level is specified and the mob's z does not equal it
 			continue
 
 		to_chat(M, announcement)
@@ -77,7 +77,7 @@
 		if(isnewplayer(M) || !M.can_hear())
 			continue
 
-		if(zlevel && (M.virtual_z() != zlevel)) // If a z-level is specified and the mob's z does not equal it
+		if(zlevel && (M.get_ship_z() != zlevel)) // PATHOLOGY EDIT - malignant_tumor: extra ship decks (original: M.virtual_z()) // If a z-level is specified and the mob's z does not equal it
 			continue
 
 		to_chat(M, "[span_minorannounce("<font color = red>[title]</font color><BR>[message]")]<BR>[from ? "[span_alert("-[from.name] ([from.job])")]" : null]")

@@ -24,6 +24,7 @@ Found while reviewing CeladonSS13/Shiptest (a Shiptest fork); checked against ou
 | Where | Bug |
 | --- | --- |
 | `code/points_of_interest.dm` | `make_point_of_interest()` on an existing POI added it again: duplicates in the Orbit menu |
+| `code/chair_offsets.dm` | Mobs buckled to a pixel-shifted chair stayed in the middle of the tile |
 | `code/chameleon_mutation.dm` | Losing the chameleon mutation kept its unarmed attack signal |
 | `code/modules/mob/living/silicon/ai/ai.dm` `wipe_core` | `tgui_alert()` without the user never showed; `New(loc)` re-ran the AI's own `New()` instead of making a core |
 | `code/modules/mob/living/carbon/life.dm` `set_heartattack` | A heart attack could not be stopped once `can_heartattack()` turned false (synthetic heart) |

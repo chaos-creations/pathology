@@ -13,7 +13,8 @@
 
 // Private modpack, submodule chaos-creations/malignant-tumor. build.js defines PATHOLOGY_PRIVATE when it is checked out.
 // Map editors and the language server (SpacemanDMM parser) don't get the define: they check for the file instead.
-#ifdef SPACEMAN_DMM
+// RMD defines __DEMIR__ in both of its passes and SPACEMAN_DMM only in one: without it map previews lack private types.
+#if defined(SPACEMAN_DMM) || defined(__DEMIR__)
 #if fexists("malignant_tumor/_malignant_tumor.dme")
 #define PATHOLOGY_PRIVATE
 #endif

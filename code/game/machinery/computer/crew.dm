@@ -60,10 +60,10 @@ GLOBAL_DATUM_INIT(crewmonitor, /datum/crewmonitor, new)
 	return ui_sources[user]
 
 /datum/crewmonitor/ui_data(mob/user)
-	var/z = user.virtual_z()
+	var/z = user.get_ship_z() // PATHOLOGY EDIT - malignant_tumor: extra ship decks (original: user.virtual_z())
 	var/turf/T = get_turf(user)
 	if(!z)
-		z = T.virtual_z()
+		z = T.get_ship_z() // PATHOLOGY EDIT - malignant_tumor: extra ship decks (original: T.virtual_z())
 	var/list/zdata = update_data(z, T.virtual_level_trait(ZTRAIT_STATION))
 	. = list()
 	.["sensors"] = zdata
@@ -95,7 +95,7 @@ GLOBAL_DATUM_INIT(crewmonitor, /datum/crewmonitor, new)
 		// Check if their z-level is correct and if they are wearing a uniform.
 		// Accept H.z==0 as well in case the mob is inside an object.
 		// Accept any station zlevel if the console user is on a station zlevel
-		if ((H.z == 0 || H.virtual_z() == z || (station && H.virtual_level_trait(ZTRAIT_STATION))) && (istype(H.w_uniform, /obj/item/clothing/under)))
+		if ((H.z == 0 || H.get_ship_z() == z || (station && H.virtual_level_trait(ZTRAIT_STATION))) && (istype(H.w_uniform, /obj/item/clothing/under))) // PATHOLOGY EDIT - malignant_tumor: extra ship decks (original: H.virtual_z())
 			U = H.w_uniform
 
 			// Are the suit sensors on?
@@ -103,7 +103,7 @@ GLOBAL_DATUM_INIT(crewmonitor, /datum/crewmonitor, new)
 				pos = H.z == 0 || ( U.sensor_mode == SENSOR_COORDS) ? get_turf(H) : null
 
 				// Special case: If the mob is inside an object confirm the z-level on turf level.
-				if (H.z == 0 && (!pos || (pos.virtual_z() != z)))
+				if (H.z == 0 && (!pos || (pos.get_ship_z() != z))) // PATHOLOGY EDIT - malignant_tumor: extra ship decks (original: pos.virtual_z())
 					continue
 
 				I = H.wear_id ? H.wear_id.GetID() : null

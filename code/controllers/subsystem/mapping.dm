@@ -19,6 +19,8 @@ SUBSYSTEM_DEF(mapping)
 	var/list/mission_pois = list()
 
 	var/list/ship_purchase_list
+	/// Full paths of ship configs outside _maps/configs/.
+	var/list/extra_ship_configs = list() // PATHOLOGY ADDITION - malignant_tumor: ship configs of modpacks
 
 	var/list/shuttle_templates = list()
 	var/list/shelter_templates = list()
@@ -184,9 +186,10 @@ SUBSYSTEM_DEF(mapping)
 	var/list/filelist = flist("_maps/configs/")
 
 	filelist = sortList(filelist)
+	filelist += extra_ship_configs // PATHOLOGY ADDITION - malignant_tumor: ship configs of modpacks
 
 	for(var/filename in filelist)
-		var/file = file("_maps/configs/" + filename)
+		var/file = file((filename in extra_ship_configs) ? filename : "_maps/configs/" + filename) // PATHOLOGY EDIT - malignant_tumor: ship configs of modpacks (original: var/file = file("_maps/configs/" + filename))
 		if(!file)
 			stack_trace("Could not open map config: [filename]")
 			continue
