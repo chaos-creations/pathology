@@ -29,7 +29,7 @@ SUBSYSTEM_DEF(missions)
 	//otherwise check the target overmap for an encounter that fulfills the mission's need
 	for(var/datum/overmap/dynamic/encounter as anything in system_to_check.dynamic_encounters)
 		for(var/location in target_mission.required_locations)
-			if(encounter.planet.planet == location)
+			if(encounter.planet?.planet == location) // PATHOLOGY EDIT - UPSTREAM FIX: empty space has no planet (original: encounter.planet.planet)
 				return target_mission
 	//if we don't find one for this current mission, remove it from the list and try again with a new one.
 	valid_missions -= target_mission

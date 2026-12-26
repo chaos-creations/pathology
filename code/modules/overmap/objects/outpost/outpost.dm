@@ -189,7 +189,7 @@
 
 /datum/overmap/outpost/proc/check_for_planet_type(planet_id)
 	for(var/datum/overmap/dynamic/encounter as anything in mission_system.dynamic_encounters)
-		if(encounter.planet.planet == planet_id)
+		if(encounter.planet?.planet == planet_id) // PATHOLOGY EDIT - UPSTREAM FIX: empty space has no planet (original: encounter.planet.planet)
 			return TRUE
 	return FALSE
 

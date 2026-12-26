@@ -497,7 +497,7 @@
 /proc/previous_list_item(item, list/L)
 	var/i
 	i = L.Find(item)
-	if(i == 1)
+	if(i <= 1) // PATHOLOGY EDIT - UPSTREAM FIX: an item missing from the list gave index -1 (original: if(i == 1))
 		i = L.len
 	else
 		i--

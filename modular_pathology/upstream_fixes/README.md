@@ -36,3 +36,6 @@ Found while reviewing CeladonSS13/Shiptest (a Shiptest fork); checked against ou
 | `code/modules/mob/living/simple_animal/bot/medbot.dm` | `get_path_to()` returns null when there is no path; `path.len` runtimed |
 | `code/game/objects/effects/anomalies/anomalies_static.dm` | Null victim when the spawner made no mob |
 | `code/game/machinery/hologram.dm` `hang_up` | The holopad UI did not update after hanging up |
+| `code/modules/overmap/objects/dynamic_datum.dm` `Destroy` | Deleting empty space in a system with outpost missions runtimed on the null `planet`, leaving its map zone reserved |
+| `outpost.dm` `check_for_planet_type`, `code/controllers/subsystem/missions.dm` `get_valid_mission`, `code/modules/missions/outpost/drill_mission.dm` `New` | Runtimed on the null `planet` of empty space while picking outpost missions |
+| `code/__HELPERS/_lists.dm` `previous_list_item` | An item missing from the list gave index -1 and runtimed: the `<` buttons in the preferences did nothing |
