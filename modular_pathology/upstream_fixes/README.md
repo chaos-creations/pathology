@@ -26,6 +26,7 @@ Found while reviewing CeladonSS13/Shiptest (a Shiptest fork); checked against ou
 | `code/points_of_interest.dm` | `make_point_of_interest()` on an existing POI added it again: duplicates in the Orbit menu |
 | `code/chair_offsets.dm` | Mobs buckled to a pixel-shifted chair stayed in the middle of the tile |
 | `code/chameleon_mutation.dm` | Losing the chameleon mutation kept its unarmed attack signal |
+| `code/ship_lattices.dm` | Lattices and catwalks on the outside of a ship were deleted when it landed on a floor (planet, hangar) |
 | `code/modules/mob/living/silicon/ai/ai.dm` `wipe_core` | `tgui_alert()` without the user never showed; `New(loc)` re-ran the AI's own `New()` instead of making a core |
 | `code/modules/mob/living/carbon/life.dm` `set_heartattack` | A heart attack could not be stopped once `can_heartattack()` turned false (synthetic heart) |
 | `code/modules/language/codespeak.dm` | `grant_language()` got `TRUE` as `language_flags`: codespeak was granted as speech only |
@@ -39,3 +40,5 @@ Found while reviewing CeladonSS13/Shiptest (a Shiptest fork); checked against ou
 | `code/modules/overmap/objects/dynamic_datum.dm` `Destroy` | Deleting empty space in a system with outpost missions runtimed on the null `planet`, leaving its map zone reserved |
 | `outpost.dm` `check_for_planet_type`, `code/controllers/subsystem/missions.dm` `get_valid_mission`, `code/modules/missions/outpost/drill_mission.dm` `New` | Runtimed on the null `planet` of empty space while picking outpost missions |
 | `code/__HELPERS/_lists.dm` `previous_list_item` | An item missing from the list gave index -1 and runtimed: the `<` buttons in the preferences did nothing |
+| `code/modules/mod/modules/_module.dm` `on_special_click` | MODsuit modules with a `do_after` (clamp, teleporter, power kick) slept in the click signal handler |
+| `dompurify` in `tgui/packages/tgui/package.json`, `tgui/packages/tgui-panel/package.json`, `tgui/yarn.lock` | 3.x (Shiptest #7300) calls `createNodeIterator()` with 3 arguments and throws on the IE engine of BYOND 515: the chat crashed on start when it had saved messages. Kept on 2.x; drop once we are on 516 or Shiptest goes back to 2.x |

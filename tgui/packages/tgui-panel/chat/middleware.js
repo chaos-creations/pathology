@@ -4,6 +4,7 @@
  * @license MIT
  */
 
+// PATHOLOGY EDIT - UPSTREAM FIX: dompurify is pinned to 2.x in package.json, 3.x throws on the IE engine of BYOND 515 (original: ^3.5.0)
 import DOMPurify from 'dompurify';
 import { storage } from 'common/storage';
 import {

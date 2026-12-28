@@ -1,3 +1,6 @@
+# PATHOLOGY ADDITION - there is also shiptest.test.dme in the root
+environment = "shiptest.dme"
+
 [langserver]
 dreamchecker = true
 

@@ -1,4 +1,8 @@
-/proc/empulse(turf/epicenter, heavy_range, light_range, log=0)
+/// Turfs an EMP from this turf can't affect, associated with TRUE. Null when there are none.
+/turf/proc/get_emp_shielded_turfs(range, turf/projected_from) // PATHOLOGY ADDITION - malignant_tumor: EMP shielding
+	return
+
+/proc/empulse(turf/epicenter, heavy_range, light_range, log=0, turf/projected_from) // PATHOLOGY EDIT - malignant_tumor: EMP shielding (original: light_range, log=0))
 	if(!epicenter)
 		return
 
@@ -15,8 +19,11 @@
 	if(heavy_range > light_range)
 		light_range = heavy_range
 
+	var/list/shielded = epicenter.get_emp_shielded_turfs(light_range, projected_from) // PATHOLOGY ADDITION - malignant_tumor: EMP shielding
 	for(var/A in spiral_range(light_range, epicenter))
 		var/atom/T = A
+		if(shielded && shielded[get_turf(T)]) // PATHOLOGY ADDITION - malignant_tumor: EMP shielding
+			continue
 		var/distance = get_dist(epicenter, T)
 		if(distance < 0)
 			distance = 0
