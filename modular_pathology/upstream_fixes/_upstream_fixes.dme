@@ -2,5 +2,6 @@
 
 #include "code/chair_offsets.dm"
 #include "code/chameleon_mutation.dm"
+#include "code/limbgrower_tails.dm"
 #include "code/points_of_interest.dm"
 #include "code/ship_lattices.dm"

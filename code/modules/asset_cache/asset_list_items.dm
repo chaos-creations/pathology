@@ -204,7 +204,7 @@
 		if (icon != 'icons/misc/language.dmi')
 			var/icon_state = initial(L.icon_state)
 			Insert("language-[icon_state]", icon, icon_state=icon_state)
-		..()
+	..() // PATHOLOGY EDIT - UPSTREAM FIX: register the sheet once, not for every language (original: the same line inside the loop)
 
 /datum/asset/simple/lobby
 	assets = list(

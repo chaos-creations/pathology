@@ -922,14 +922,16 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 			if(mutant_category)
 				dat += "</td>"
 				mutant_category = 0
+			dat += get_extra_appearance_choices() // PATHOLOGY ADDITION - malignant_tumor: choices for modpack species
 			dat += "</tr></table>"
 
 			var/metal_skin = fbp || (pref_species.inherent_biotypes & MOB_ROBOTIC)
 			dat += metal_skin ? "<h3>Chassis Customization</h3>" : "<h3>Body Parts</h3>"
-			if(!(pref_species.inherent_biotypes & MOB_ROBOTIC))
+			if(!(pref_species.inherent_biotypes & MOB_ROBOTIC) && can_have_prosthetics()) // PATHOLOGY EDIT - malignant_tumor: species without prosthetics (original: if(!(pref_species.inherent_biotypes & MOB_ROBOTIC)))
 				dat += "<a href='byond://?_src_=prefs;preference=fbp'>Full Body Prosthesis: [fbp ? "Yes" : "No"]</a><br>"
 
-			dat += "<a href='byond://?_src_=prefs;preference=toggle_random;random_type=[RANDOM_PROSTHETIC]'>Random Prosthetic: [(randomise[RANDOM_PROSTHETIC]) ? "Yes" : "No"]</a><br>"
+			if(can_have_prosthetics()) // PATHOLOGY ADDITION - malignant_tumor: species without prosthetics
+				dat += "<a href='byond://?_src_=prefs;preference=toggle_random;random_type=[RANDOM_PROSTHETIC]'>Random Prosthetic: [(randomise[RANDOM_PROSTHETIC]) ? "Yes" : "No"]</a><br>"
 
 			dat += "<table>"
 			for(var/index in custom_limbs)
@@ -1634,6 +1636,14 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 /// Extra HTML for the underwear section of ShowChoices().
 /datum/preferences/proc/get_extra_underwear_choices()
 	return
+
+/// Extra <td> columns for the end of the appearance table of ShowChoices().
+/datum/preferences/proc/get_extra_appearance_choices()
+	return
+
+/// Whether the chosen species can have robotic limbs.
+/datum/preferences/proc/can_have_prosthetics()
+	return TRUE
 // PATHOLOGY ADDITION END
 
 /datum/preferences/proc/process_link(mob/user, list/href_list)
@@ -2595,6 +2605,8 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 								continue
 							if(limb_style.allowed_species && !(pref_species.type in limb_style.allowed_species))
 								continue
+							if((initial(part_candidate.bodytype) & BODYTYPE_ROBOTIC) && !can_have_prosthetics()) // PATHOLOGY ADDITION - malignant_tumor: species without prosthetics
+								continue
 							if(!(pref_species.bodytype & initial(part_candidate.bodytype))) // don't allow vox and kepori to select limbs that aren't compatible
 								continue
 							limb_options[body] = body
@@ -2913,7 +2925,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 		slot_randomized = TRUE
 		real_name = pref_species.random_name(gender)
 
-	if(randomise[RANDOM_PROSTHETIC] && !character_setup)
+	if(randomise[RANDOM_PROSTHETIC] && !character_setup && can_have_prosthetics()) // PATHOLOGY EDIT - malignant_tumor: species without prosthetics (original: if(randomise[RANDOM_PROSTHETIC] && !character_setup))
 		custom_limbs = random_prosthetic()
 
 	if(roundstart_checks)

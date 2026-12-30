@@ -66,3 +66,8 @@ Edit the submodule copy: lint fixes and the dev server act on the copy, and the 
   and tongueless speech are overridden in `code/speech_effects.dm` (the snail one replaces the upstream proc).
   `is_uppercase` knows lowercase Cyrillic, so Russian speech in an unknown language is not shown in capitals.
   The cp1251 mojibake aliases in `GLOB.department_radio_keys` (`"ê"`, ...) are upstream's and left alone.
+
+## Upstream edits outside modpacks
+
+- `interface/skin.dmf`: the `status_bar` label at the bottom left of the map and the `on-status` line of `mapwindow` that filled it
+  are removed; the screentip at the top of the map shows the same names. Not marked in place, `.dmf` has no comments.
