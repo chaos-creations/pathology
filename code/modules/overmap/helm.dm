@@ -68,13 +68,13 @@
 
 	jump_timer = addtimer(CALLBACK(src, PROC_REF(jump_sequence), TRUE), JUMP_CHARGEUP_TIME, TIMER_STOPPABLE)
 	if(new_system)
-		priority_announce("Bluespace jump calibration to destination [new_system.name] initialized. Calibration completion in [JUMP_CHARGEUP_TIME/10] seconds.", sender_override="[current_ship.name] Bluespace Pylon", zlevel=virtual_z())
+		priority_announce("Bluespace jump calibration to destination [new_system.name] initialized. Calibration completion in [JUMP_CHARGEUP_TIME/10] seconds.", sender_override="[current_ship.name] Bluespace Pylon", zlevel=get_ship_z()) // PATHOLOGY EDIT - malignant_tumor: extra ship decks (original: virtual_z())
 		jump_destination = new_system
 		jump_coords = newpos
 	else
 		jump_destination = null
 		jump_coords = null
-		priority_announce("Bluespace jump calibration initialized. Exiting Frontier. Calibration completion in [JUMP_CHARGEUP_TIME/10] seconds.", sender_override="[current_ship.name] Bluespace Pylon", zlevel=virtual_z())
+		priority_announce("Bluespace jump calibration initialized. Exiting Frontier. Calibration completion in [JUMP_CHARGEUP_TIME/10] seconds.", sender_override="[current_ship.name] Bluespace Pylon", zlevel=get_ship_z()) // PATHOLOGY EDIT - malignant_tumor: extra ship decks (original: virtual_z())
 		message_admins("[ADMIN_LOOKUPFLW(usr)] has initiated a bluespace jump in [ADMIN_VERBOSEJMP(src)]")
 
 	calibrating = TRUE
@@ -524,7 +524,7 @@
 	if(!do_after(user, 2 SECONDS, list(src)))
 		return COMPONENT_BLOCK_TOOL_ATTACK
 
-	priority_announce("Illegal access to local ship database detected.", sender_override="[src.name]", zlevel=virtual_z())
+	priority_announce("Illegal access to local ship database detected.", sender_override="[src.name]", zlevel=get_ship_z()) // PATHOLOGY EDIT - malignant_tumor: extra ship decks (original: virtual_z())
 	if(!do_after(user, 10 SECONDS, list(src)))
 		return COMPONENT_BLOCK_TOOL_ATTACK
 

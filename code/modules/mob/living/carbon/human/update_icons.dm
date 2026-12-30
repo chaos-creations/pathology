@@ -509,10 +509,10 @@ There are several things that need to be remembered:
 		var/handled_by_bodytype = FALSE
 
 		var/obj/item/bodypart/head_bodypart = src.get_bodypart(BODY_ZONE_HEAD)
-		if((head_bodypart.bodytype & BODYTYPE_SNOUT) && (I.supports_variations & SNOUTED_VARIATION))
+		if((head_bodypart.bodytype & BODYTYPE_SNOUT) && (I.supports_variations & SNOUTED_VARIATION) && icon_exists(icon_file || DEFAULT_HEAD_PATH, "[target_overlay]_snouted")) // PATHOLOGY EDIT - UPSTREAM FIX: items without a snouted state were invisible (original: if((head_bodypart.bodytype & BODYTYPE_SNOUT) && (I.supports_variations & SNOUTED_VARIATION)))
 			target_overlay = "[target_overlay]_snouted"
 
-		if((head_bodypart.bodytype & BODYTYPE_SNOUT_SMALL) && (I.supports_variations & SNOUTED_SMALL_VARIATION))
+		if((head_bodypart.bodytype & BODYTYPE_SNOUT_SMALL) && (I.supports_variations & SNOUTED_SMALL_VARIATION) && icon_exists(icon_file || DEFAULT_HEAD_PATH, "[target_overlay]_snouted_small")) // PATHOLOGY EDIT - UPSTREAM FIX: items without a snouted state were invisible (original: if((head_bodypart.bodytype & BODYTYPE_SNOUT_SMALL) && (I.supports_variations & SNOUTED_SMALL_VARIATION)))
 			target_overlay = "[target_overlay]_snouted_small"
 
 		else if(dna.species.bodytype & BODYTYPE_VOX)
@@ -703,10 +703,10 @@ There are several things that need to be remembered:
 
 		if(!(ITEM_SLOT_MASK in check_obscured_slots()))
 			var/obj/item/bodypart/head_bodypart = src.get_bodypart(BODY_ZONE_HEAD)
-			if((head_bodypart.bodytype & BODYTYPE_SNOUT) && (I.supports_variations & SNOUTED_VARIATION))
+			if((head_bodypart.bodytype & BODYTYPE_SNOUT) && (I.supports_variations & SNOUTED_VARIATION) && icon_exists(icon_file || DEFAULT_MASK_PATH, "[target_overlay]_snouted")) // PATHOLOGY EDIT - UPSTREAM FIX: items without a snouted state were invisible (original: if((head_bodypart.bodytype & BODYTYPE_SNOUT) && (I.supports_variations & SNOUTED_VARIATION)))
 				target_overlay = "[target_overlay]_snouted"
 
-			if((head_bodypart.bodytype & BODYTYPE_SNOUT_SMALL) && (I.supports_variations & SNOUTED_SMALL_VARIATION))
+			if((head_bodypart.bodytype & BODYTYPE_SNOUT_SMALL) && (I.supports_variations & SNOUTED_SMALL_VARIATION) && icon_exists(icon_file || DEFAULT_MASK_PATH, "[target_overlay]_snouted_small")) // PATHOLOGY EDIT - UPSTREAM FIX: items without a snouted state were invisible (original: if((head_bodypart.bodytype & BODYTYPE_SNOUT_SMALL) && (I.supports_variations & SNOUTED_SMALL_VARIATION)))
 				target_overlay = "[target_overlay]_snouted_small"
 
 			if(dna.species.bodytype & BODYTYPE_VOX)
