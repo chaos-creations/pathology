@@ -23,6 +23,8 @@
 	if(controller.blackboard[BB_BASIC_MOB_LAST_KNOWN_TARGET] != target)
 		forget_target(controller) // someone new, so what we knew about the last one doesn't count
 		controller.set_blackboard_key(BB_BASIC_MOB_LAST_KNOWN_TARGET, target)
+		if(target.Adjacent(controller.pawn)) // PATHOLOGY ADDITION - UPSTREAM FIX: forget_target() cleared the time set above, so a new adjacent target skipped the shove delay
+			controller.set_blackboard_key(BB_BASIC_MOB_TARGET_ADJACENT_SINCE, world.time) // PATHOLOGY ADDITION - UPSTREAM FIX: see above
 	var/our_vision_range = controller.blackboard[BB_BASIC_MOB_VISION_RANGE] || vision_range
 	if(ai_can_see(controller.pawn, target, our_vision_range) || watched_them_hide(controller, target, our_vision_range))
 		controller.clear_blackboard_key(BB_BASIC_MOB_TARGET_SCOPED)

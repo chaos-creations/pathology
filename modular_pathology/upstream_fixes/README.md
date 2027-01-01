@@ -51,3 +51,4 @@ Found while reviewing CeladonSS13/Shiptest (a Shiptest fork); checked against ou
 | `code/modules/surgery/bodyparts/parts.dm` `l_arm/set_owner`, `r_arm/set_owner` | A local `owner = null` hid the limb's owner: `TRAIT_PARALYSIS_L_ARM` and `TRAIT_PARALYSIS_R_ARM` (brain traumas) didn't disable arms |
 | `code/modules/surgery/bodyparts/dismemberment.dm` `drop_limb` | A dropped limb kept listening to its former owner: runtimed when they were paralysed, or when it was attached back |
 | `code/modules/surgery/bodyparts/dismemberment.dm` `attach_limb` | A limb attached to an owner with that limb paralysed was subtracted from `usable_hands`/`usable_legs` without being counted first; a limb dropped while paralysed stayed disabled on a healthy owner |
+| `code/datums/ai/basic_mobs/basic_sensors/track_target.dm` `sense` | `forget_target()` cleared the adjacency time just set for a new target: NPCs shoved someone already next to them at once, without the 1 second delay |
