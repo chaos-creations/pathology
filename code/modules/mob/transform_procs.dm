@@ -82,7 +82,7 @@
 
 	//re-add implants to new mob
 	if (tr_flags & TR_KEEPIMPLANTS)
-		for(var/Y in implants)
+		for(var/Y in stored_implants) // PATHOLOGY EDIT - UPSTREAM FIX: removed() has already emptied implants (original: for(var/Y in implants))
 			var/obj/item/implant/IMP = Y
 			IMP.implant(O, null, 1)
 
@@ -116,6 +116,8 @@
 
 	for(var/missing_zone in missing_bodyparts_zones)
 		var/obj/item/bodypart/BP = O.get_bodypart(missing_zone)
+		if(!BP) // PATHOLOGY ADDITION - UPSTREAM FIX: the new mob may have no such limb (tail)
+			continue // PATHOLOGY ADDITION - UPSTREAM FIX
 		BP.drop_limb(1)
 		if(!(tr_flags & TR_KEEPORGANS)) //we didn't already get rid of the organs of the newly spawned mob
 			for(var/X in O.internal_organs)
@@ -256,7 +258,7 @@
 
 	//re-add implants to new mob
 	if (tr_flags & TR_KEEPIMPLANTS)
-		for(var/Y in implants)
+		for(var/Y in stored_implants) // PATHOLOGY EDIT - UPSTREAM FIX: removed() has already emptied implants (original: for(var/Y in implants))
 			var/obj/item/implant/IMP = Y
 			IMP.implant(O, null, 1)
 
@@ -290,6 +292,8 @@
 
 	for(var/missing_zone in missing_bodyparts_zones)
 		var/obj/item/bodypart/BP = O.get_bodypart(missing_zone)
+		if(!BP) // PATHOLOGY ADDITION - UPSTREAM FIX: the new mob may have no such limb (tail)
+			continue // PATHOLOGY ADDITION - UPSTREAM FIX
 		BP.drop_limb(1)
 		if(!(tr_flags & TR_KEEPORGANS)) //we didn't already get rid of the organs of the newly spawned mob
 			for(var/X in O.internal_organs)

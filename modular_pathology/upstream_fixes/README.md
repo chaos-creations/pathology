@@ -46,3 +46,8 @@ Found while reviewing CeladonSS13/Shiptest (a Shiptest fork); checked against ou
 | `code/__DEFINES/traits/traits.dm` `HAS_TRAIT_FROM_ONLY` | Counted all traits of the target instead of the sources of the trait: `REMOVE_KEEP_TOGETHER` cleared or kept the flag wrongly |
 | `code/modules/asset_cache/asset_list_items.dm` chat spritesheet `register` | The sheet was registered again for every language: a language with its own icon file runtimed on the changed hash |
 | `code/modules/mob/living/carbon/human/update_icons.dm` `update_inv_head`, `update_inv_wear_mask` | Items that inherit `SNOUTED_VARIATION` without having a `_snouted` state (SWAT, atmos, welding gas masks...) were invisible on snouted heads |
+| `code/modules/mob/transform_procs.dm` `finish_monkeyize`, `finish_humanize` | Implants were lost: they were put into the new mob from the list `removed()` had already emptied |
+| `code/modules/mob/transform_procs.dm` `finish_monkeyize`, `finish_humanize` | Runtimed when the old mob missed a limb the new one doesn't have (tail) |
+| `code/modules/surgery/bodyparts/parts.dm` `l_arm/set_owner`, `r_arm/set_owner` | A local `owner = null` hid the limb's owner: `TRAIT_PARALYSIS_L_ARM` and `TRAIT_PARALYSIS_R_ARM` (brain traumas) didn't disable arms |
+| `code/modules/surgery/bodyparts/dismemberment.dm` `drop_limb` | A dropped limb kept listening to its former owner: runtimed when they were paralysed, or when it was attached back |
+| `code/modules/surgery/bodyparts/dismemberment.dm` `attach_limb` | A limb attached to an owner with that limb paralysed was subtracted from `usable_hands`/`usable_legs` without being counted first; a limb dropped while paralysed stayed disabled on a healthy owner |

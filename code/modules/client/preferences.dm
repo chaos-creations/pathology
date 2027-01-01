@@ -494,9 +494,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				dat += "<a href='byond://?_src_=prefs;preference=height_filter;task=input'>[height_filter]</a><BR>"
 
 			// Everyone gets mutant colors now.
-			dat += "<h3>Mutant Colors</h3>"
-			dat += "<span style='border: 1px solid #161616; background-color: #[features["mcolor"]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=mutant_color;task=input'>Change</a><BR>"
-			dat += "<span style='border: 1px solid #161616; background-color: #[features["mcolor2"]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=mutant_color_2;task=input'>Change</a><BR>"
+			dat += get_mutant_color_choices() // PATHOLOGY EDIT - malignant_tumor: labels for modpack species (original: the three lines in get_mutant_color_choices())
 
 			if(istype(pref_species, /datum/species/elzuose)) //not the best thing to do tbf but I dont know whats better.
 
@@ -1640,6 +1638,14 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 /// Extra <td> columns for the end of the appearance table of ShowChoices().
 /datum/preferences/proc/get_extra_appearance_choices()
 	return
+
+/// The mutant color section of ShowChoices().
+/datum/preferences/proc/get_mutant_color_choices()
+	var/list/dat = list()
+	dat += "<h3>Mutant Colors</h3>"
+	dat += "<span style='border: 1px solid #161616; background-color: #[features["mcolor"]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=mutant_color;task=input'>Change</a><BR>"
+	dat += "<span style='border: 1px solid #161616; background-color: #[features["mcolor2"]];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=mutant_color_2;task=input'>Change</a><BR>"
+	return dat.Join()
 
 /// Whether the chosen species can have robotic limbs.
 /datum/preferences/proc/can_have_prosthetics()

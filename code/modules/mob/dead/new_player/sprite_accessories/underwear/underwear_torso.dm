@@ -231,6 +231,8 @@
 	name = "Cropped T-shirt (Greyscale)"
 	icon_state = "croptshirt"
 
+// PATHOLOGY REMOVAL START - random_body_parts: disable printed and flag tops, including both tank_les definitions
+/*
 /datum/sprite_accessory/undershirt/band
 	name = "T-Shirt (Band)"
 	icon_state = "band"
@@ -287,3 +289,5 @@
 	name = "Tank Top (Asexual)"
 	icon_state = "ace"
 	use_static = TRUE
+*/
+// PATHOLOGY REMOVAL END - random_body_parts

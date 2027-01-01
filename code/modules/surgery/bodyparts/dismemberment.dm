@@ -112,7 +112,7 @@
 		W.remove_wound(TRUE)
 
 	var/mob/living/carbon/phantom_owner = owner // so we can still refer to the guy who lost their limb after said limb forgets 'em
-	owner = null
+	set_owner(null) // PATHOLOGY EDIT - UPSTREAM FIX: the limb kept listening to its former owner's signals (original: owner = null)
 
 	for(var/datum/surgery/S as anything in phantom_owner.surgeries) //if we had an ongoing surgery on that limb, we stop it.
 		if(S.operated_bodypart == src)
@@ -337,8 +337,8 @@
 	if(SEND_SIGNAL(C, COMSIG_CARBON_ATTACH_LIMB, src) & COMPONENT_NO_ATTACH)
 		return FALSE
 	moveToNullspace()
+	C.add_bodypart(src) // PATHOLOGY EDIT - UPSTREAM FIX: set_owner() can disable the limb, it must be counted as usable before that (original: called after set_owner(C))
 	set_owner(C)
-	C.add_bodypart(src)
 	LAZYREMOVE(C.body_zone_dismembered_by, body_zone)
 	if(held_index)
 		if(held_index > C.hand_bodyparts.len)
@@ -373,6 +373,9 @@
 		// otherwise the wound thinks it's trying to replace an existing wound of the same type (itself) and fails/deletes itself
 		LAZYREMOVE(wounds, W)
 		W.apply_wound(src, TRUE)
+
+	if(can_be_disabled) // PATHOLOGY ADDITION - UPSTREAM FIX: a limb dropped while paralysed stayed disabled
+		update_disabled() // PATHOLOGY ADDITION - UPSTREAM FIX
 
 	for(var/datum/action/new_action as anything in bodypart_actions)
 		new_action.Grant(C)
