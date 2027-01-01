@@ -74,7 +74,7 @@
 	var/hurt = TRUE
 	var/extra_speed = 0
 
-	if(throwingdatum.thrower != src)
+	if(throwingdatum && throwingdatum.thrower != src) // PATHOLOGY EDIT - UPSTREAM FIX: falling to a lower level has no throw (original: if(throwingdatum.thrower != src))
 		extra_speed = min(max(0, throwingdatum.speed - initial(throw_speed)), 3)
 
 	if(istype(throwingdatum, /datum/thrownthing))

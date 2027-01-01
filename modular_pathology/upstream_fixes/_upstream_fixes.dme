@@ -5,3 +5,4 @@
 #include "code/limbgrower_tails.dm"
 #include "code/points_of_interest.dm"
 #include "code/ship_lattices.dm"
+#include "code/vis_overlays.dm"

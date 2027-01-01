@@ -54,6 +54,8 @@ Edit the submodule copy: lint fixes and the dev server act on the copy, and the 
 
 - `upstream_fixes`: temporary fixes for Shiptest bugs, list in `upstream_fixes/README.md`.
 
+- `client_defaults`: the default scaling method is Point Sampling (saved preferences keep theirs), no lobby music for clients connected from the server's own machine.
+
 - `cyrillic_fixes`: Russian layout aliases for radio and saymode keys (`:к` right hand, `:с` emergency, `:и` binary,
   `:п` changeling, ...), built from every Latin key when modpacks initialize, so new upstream keys get one too.
   Related upstream edits (search for `PATHOLOGY EDIT START - cyrillic_fixes` / `PATHOLOGY EDIT - cyrillic_fixes`):

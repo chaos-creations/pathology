@@ -28,6 +28,7 @@ Found while reviewing CeladonSS13/Shiptest (a Shiptest fork); checked against ou
 | `code/chameleon_mutation.dm` | Losing the chameleon mutation kept its unarmed attack signal |
 | `code/limbgrower_tails.dm` | The limb grower took the reagents for a tail and printed nothing |
 | `code/ship_lattices.dm` | Lattices and catwalks on the outside of a ship were deleted when it landed on a floor (planet, hangar) |
+| `code/vis_overlays.dm` | Screens and other `SSvis_overlays` overlays of things seen through openspace were drawn over the upper level |
 | `code/modules/mob/living/silicon/ai/ai.dm` `wipe_core` | `tgui_alert()` without the user never showed; `New(loc)` re-ran the AI's own `New()` instead of making a core |
 | `code/modules/mob/living/carbon/life.dm` `set_heartattack` | A heart attack could not be stopped once `can_heartattack()` turned false (synthetic heart) |
 | `code/modules/language/codespeak.dm` | `grant_language()` got `TRUE` as `language_flags`: codespeak was granted as speech only |
@@ -52,3 +53,4 @@ Found while reviewing CeladonSS13/Shiptest (a Shiptest fork); checked against ou
 | `code/modules/surgery/bodyparts/dismemberment.dm` `drop_limb` | A dropped limb kept listening to its former owner: runtimed when they were paralysed, or when it was attached back |
 | `code/modules/surgery/bodyparts/dismemberment.dm` `attach_limb` | A limb attached to an owner with that limb paralysed was subtracted from `usable_hands`/`usable_legs` without being counted first; a limb dropped while paralysed stayed disabled on a healthy owner |
 | `code/datums/ai/basic_mobs/basic_sensors/track_target.dm` `sense` | `forget_target()` cleared the adjacency time just set for a new target: NPCs shoved someone already next to them at once, without the 1 second delay |
+| `code/modules/mob/living/carbon/carbon.dm` `throw_impact` | Runtimed on the null `throwingdatum` when a carbon fell to a lower level, so landing on someone hurt nobody |
